@@ -7,31 +7,31 @@
 <style>
   @page { size: A4; margin: 7mm 8mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 8.4pt/1.32 "Segoe UI", system-ui, Arial, sans-serif; color: #1b1b1f; background: #fff; }
+  body { margin: 0; font: 8.4pt/1.32 "Segoe UI", system-ui, Arial, sans-serif; color: #231c16; background: #fff; }
   .page { max-width: 194mm; margin: 0 auto; }
   .page + .page { break-before: page; }
-  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 4mm; border-bottom: 2px solid #6e1423; padding-bottom: 1.2mm; margin-bottom: 1.8mm; }
-  header h1 { font-size: 12.5pt; margin: 0; color: #6e1423; letter-spacing: -.2px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 4mm; border-bottom: 2px solid #6b4c33; padding-bottom: 1.2mm; margin-bottom: 1.8mm; }
+  header h1 { font-size: 12.5pt; margin: 0; color: #6b4c33; letter-spacing: -.2px; }
   header p { margin: 0; font-size: 7pt; color: #555; text-align: right; }
   .cols { column-count: 2; column-gap: 4mm; }
-  .box { break-inside: avoid; border: 1px solid #e3d3d6; border-left: 3px solid #6e1423; border-radius: 2mm; padding: 1.4mm 2mm; margin: 0 0 1.7mm; }
+  .box { break-inside: avoid; border: 1px solid #e6e0d6; border-left: 3px solid #6b4c33; border-radius: 2mm; padding: 1.4mm 2mm; margin: 0 0 1.7mm; }
   .box.f { border-left-color: #2f6f4f; background: #f6faf7; }
-  .box.w { border-left-color: #b26b00; background: #fff8ec; }
+  .box.w { border-left-color: #a8853f; background: #f6efe0; }
   .box.e { border-left-color: #2b4f8a; background: #f4f7fc; }
-  h2 { font-size: 9.3pt; margin: 0 0 .7mm; color: #6e1423; }
-  .f h2 { color: #2f6f4f; } .w h2 { color: #8a5200; } .e h2 { color: #2b4f8a; }
+  h2 { font-size: 9.3pt; margin: 0 0 .7mm; color: #6b4c33; }
+  .f h2 { color: #2f6f4f; } .w h2 { color: #8a6514; } .e h2 { color: #2b4f8a; }
   p { margin: .35mm 0; }
   ul, ol { margin: .35mm 0; padding-left: 3.8mm; } li { margin: 0 0 .2mm; }
   table { border-collapse: collapse; width: 100%; margin: .7mm 0; font-size: 7.9pt; }
-  th, td { border: 1px solid #d9c8cb; padding: .3mm 1mm; text-align: center; vertical-align: top; }
-  th { background: #f4e9eb; }
+  th, td { border: 1px solid #cfc6b8; padding: .3mm 1mm; text-align: center; vertical-align: top; }
+  th { background: #f4f0e8; }
   td:first-child, th:first-child { text-align: left; }
   .e th { background: #e6edf8; } .e td, .e th { border-color: #c9d5ea; }
   .f th { background: #e5f1ea; } .f td, .f th { border-color: #c6ddd0; }
   b { color: #000; }
   .k { font-family: Consolas, "Cascadia Mono", monospace; font-size: 7.6pt; white-space: nowrap; }
   .eq { display: block; text-align: center; font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.4pt; margin: .6mm 0; color: #000; }
-  .tag { display: inline-block; background: #6e1423; color: #fff; border-radius: 1mm; padding: 0 1mm; font-weight: 700; font-size: 7.4pt; }
+  .tag { display: inline-block; background: #6b4c33; color: #fff; border-radius: 1mm; padding: 0 1mm; font-weight: 700; font-size: 7.4pt; }
   .flow { text-align: center; font-weight: 600; margin: .6mm 0; }
   footer { margin-top: 1mm; font-size: 6.4pt; color: #777; text-align: center; }
   @media screen { body { background: #eee; padding: 10px; } .page { background: #fff; padding: 7mm 8mm; box-shadow: 0 2px 10px rgba(0,0,0,.15); max-width: 210mm; margin-bottom: 10px; } }
@@ -150,7 +150,7 @@
 </div>
 
 <div class="box w">
-  <h2>⚠️ Pegadinhas de estabilidade</h2>
+  <h2>Pegadinhas de estabilidade</h2>
   <ul>
     <li>Coeficientes todos positivos <b>não</b> garantem estabilidade em ordem ≥ 3.</li>
     <li>Zeros da FT <b>não</b> influenciam a estabilidade: só os <b>polos de MF</b> (denominador de T).</li>
@@ -271,7 +271,7 @@
 </div>
 
 <div class="box w">
-  <h2>⚠️ Pegadinhas de erro e controle</h2>
+  <h2>Pegadinhas de erro e controle</h2>
   <ul>
     <li>Tabela de erro diz “0”, mas se a MF for <b>instável</b> o erro não existe (cresce sem limite).</li>
     <li>Tipo conta polos na origem da <b>malha aberta</b>, não da fechada.</li>
