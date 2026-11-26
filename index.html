@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Estudo Controle · Sistemas de Controle I</title>
+  <meta name="description" content="Resumos, fórmulas, quiz, simulado, flashcards, Lista do 2º bimestre resolvida e calculadoras (Routh, 2ª ordem, erro em regime, Ziegler-Nichols) para Sistemas de Controle I.">
+  <meta name="author" content="Luan Kairo de Souza das Neves">
+  <meta name="theme-color" content="#6e1423">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%236e1423'/%3E%3Cpath fill='%23fff' d='M14.41 10 L17.52 10 L17.52 50.89 L42.49 50.89 L27 34.11 L29.29 32 L49.59 54 L14.41 54 Z M42.57 10 L46.88 10 L20.58 37.32 L20.58 32.84 Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (() => {
+      let t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+</head>
+<body>
+<header class="header">
+  <nav class="container topbar" aria-label="Principal">
+    <a class="brand" href="#" data-go="inicio">
+      <svg class="mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+        <rect width="64" height="64" rx="12"/>
+        <path d="M14.41 10 L17.52 10 L17.52 50.89 L42.49 50.89 L27 34.11 L29.29 32 L49.59 54 L14.41 54 Z M42.57 10 L46.88 10 L20.58 37.32 L20.58 32.84 Z"/>
+      </svg>
+      <span>Estudo Controle</span>
+    </a>
+    <ul class="menu" id="nav">
+      <li><a class="menu-home" href="/estudos/engenharia/" title="Outras matérias de Engenharia">← Matérias</a></li>
+      <li><button data-view="inicio" class="active">Início</button></li>
+      <li><button data-view="resumos">Resumos</button></li>
+      <li><button data-view="formulas">Fórmulas</button></li>
+      <li><button data-view="quiz">Quiz</button></li>
+      <li><button data-view="simulado">Simulado</button></li>
+      <li><button data-view="flash">Flashcards</button></li>
+      <li><button data-view="disc">Lista 2º bim</button></li>
+      <li><button data-view="calc">Calculadoras</button></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar modo escuro" title="Alternar tema">
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main class="container">
+
+<!-- ======================= INÍCIO ======================= -->
+<section class="view active" id="view-inicio">
+  <div class="hero">
+    <p class="eyebrow">Material de estudo · Prof. Matheus Bassani Luchini</p>
+    <h1>Sistemas de <em>Controle I</em></h1>
+    <p class="lead">As 4 aulas em um só lugar: resumos diretos, fórmulas, questões com explicação, simulado cronometrado, flashcards, a Lista do 2º bimestre resolvida passo a passo e calculadoras de Routh, 2ª ordem, erro em regime e Ziegler-Nichols.</p>
+    <ul class="tags">
+      <li class="tag">Diagrama de blocos</li><li class="tag">1ª e 2ª ordem</li><li class="tag">Routh-Hurwitz</li>
+      <li class="tag">Erro em regime</li><li class="tag">PID</li><li class="tag">Ziegler-Nichols</li>
+    </ul>
+    <div class="actions">
+      <button class="btn btn-primary" data-go="resumos">📖 Começar pelos resumos</button>
+      <button class="btn" data-go="disc">✍️ Lista 2º bim resolvida</button>
+      <a class="btn" href="revisao-lista-2bim.pdf" target="_blank" rel="noopener">📄 Revisão em 1 página (PDF)</a>
+    </div>
+  </div>
+
+  <h2 class="section-title">Seu progresso</h2>
+  <div class="stats">
+    <div class="card stat"><b id="st-total">0</b><span>respondidas</span></div>
+    <div class="card stat"><b id="st-acerto">0%</b><span>de acerto</span></div>
+    <div class="card stat"><b id="st-erradas">0</b><span>para revisar</span></div>
+  </div>
+  <div class="card">
+    <div id="progresso-temas"></div>
+    <p class="small muted" style="margin-top:.8rem">O progresso fica salvo só neste navegador. <button class="btn btn-sm" id="btn-reset" type="button">Zerar progresso</button></p>
+  </div>
+
+  <h2 class="section-title" style="margin-top:2rem">Como estudar (roteiro rápido)</h2>
+  <div class="card">
+    <ol>
+      <li><b>Leia o resumo</b> de cada aula (≈10 min cada). Atenção aos quadros <b>⚠️ Pegadinha</b>.</li>
+      <li><b>Decore a folha de fórmulas</b> e refaça as contas nas <b>calculadoras</b> (Routh e erro em regime caem com certeza).</li>
+      <li>Faça o <b>quiz por aula</b> logo depois de ler o resumo dela.</li>
+      <li>Resolva a <b>Lista do 2º bim</b> no papel antes de abrir a resposta-modelo.</li>
+      <li>Imprima a <b>revisão em 1 página</b> e termine com um <b>simulado</b>.</li>
+    </ol>
+  </div>
+
+  <div class="grid" style="margin-top:1rem">
+    <button class="card feature" data-go="resumos"><span class="ico">📖</span><b>Resumos</b><span>4 aulas com tabelas, exemplos e pegadinhas.</span></button>
+    <button class="card feature" data-go="formulas"><span class="ico">🧮</span><b>Fórmulas</b><span>τ, ωn, ζ, %UP, Tp, Ts, Kp/Kv/Ka, ZN…</span></button>
+    <button class="card feature" data-go="quiz"><span class="ico">🎯</span><b>Quiz</b><span>Questões objetivas com explicação na hora.</span></button>
+    <button class="card feature" data-go="simulado"><span class="ico">⏱</span><b>Simulado</b><span>Prova cronometrada com nota e correção.</span></button>
+    <button class="card feature" data-go="flash"><span class="ico">🃏</span><b>Flashcards</b><span>Revisão rápida de conceitos e fórmulas.</span></button>
+    <button class="card feature" data-go="disc"><span class="ico">✍️</span><b>Lista 2º bim</b><span>Q1 a Q8 resolvidas, com tabelas de Routh.</span></button>
+    <button class="card feature" data-go="calc"><span class="ico">🔢</span><b>Calculadoras</b><span>Routh com K, 2ª ordem, erro, realimentação, ZN.</span></button>
+  </div>
+</section>
+
+<!-- ======================= RESUMOS ======================= -->
+<section class="view" id="view-resumos">
+  <h2 class="section-title">Resumos por aula</h2>
+  <p class="lead">Toque em uma aula para abrir. Tabelas largas podem ser roladas para o lado.</p>
+  <nav class="week-index" aria-label="Aulas">
+    <a href="#aula1" data-week="aula1">Aula 1<small>Introdução e diagrama de blocos</small></a>
+    <a href="#aula2" data-week="aula2">Aula 2<small>Resposta no tempo</small></a>
+    <a href="#aula3" data-week="aula3">Aula 3<small>Estabilidade (Routh)</small></a>
+    <a href="#aula4" data-week="aula4">Aula 4<small>Erro em regime e controladores</small></a>
+  </nav>
+
+  <!-- ---------- AULA 1 ---------- -->
+  <details class="card week" id="aula1">
+    <summary><span class="num">1</span><span class="ttl"><b>Introdução e diagrama de blocos</b><small>Elementos da malha, aberta × fechada, FT, álgebra de blocos e erros de medição</small></span></summary>
+    <div class="week-body">
+      <div class="callout"><span class="ct">💡 Ideia central</span>Controlar é fazer uma <b>saída</b> (variável controlada) seguir um <b>valor desejado</b> (setpoint), mesmo com <b>distúrbios</b>. Na malha fechada, um <b>sensor</b> mede a saída, o <b>controlador</b> compara com a referência e manda o <b>atuador</b> corrigir.</div>
+
+      <h3>Elementos de um sistema de controle</h3>
+      <div class="table-wrap"><table class="stack">
+        <thead><tr><th>Elemento</th><th>O que é</th><th>Exemplo (aquecedor a gás)</th></tr></thead>
+        <tbody>
+          <tr><td>Processo</td><td>O que se quer controlar.</td><td>A sala sendo aquecida.</td></tr>
+          <tr><td>Atuador</td><td>Age sobre o processo.</td><td>Válvula de gás.</td></tr>
+          <tr><td>Planta</td><td><b>Atuador + processo</b>.</td><td>Válvula + aquecedor + sala.</td></tr>
+          <tr><td>Sensor</td><td>Mede a saída e gera a realimentação.</td><td>Termômetro / termostato.</td></tr>
+          <tr><td>Controlador</td><td>Compara referência × medição e decide a ação.</td><td>Lógica liga-desliga do termostato.</td></tr>
+          <tr><td>Variável controlada</td><td>Saída a ser mantida.</td><td>Temperatura.</td></tr>
+          <tr><td>Variável manipulada</td><td>Entrada ajustada pelo atuador.</td><td>Vazão de gás.</td></tr>
+          <tr><td>Distúrbio</td><td>Sinal indesejado que afeta a saída.</td><td>Janela aberta num dia frio.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Malha aberta × malha fechada</h3>
+      <div class="table-wrap"><table class="stack">
+        <thead><tr><th>Critério</th><th>Malha aberta</th><th>Malha fechada</th></tr></thead>
+        <tbody>
+          <tr><td>Realimentação</td><td>Não mede a saída</td><td>Mede e compara com a referência</td></tr>
+          <tr><td>Exemplo</td><td>Máquina de lavar por tempo</td><td>Termostato, piloto automático</td></tr>
+          <tr><td>Vantagens</td><td>Simples, barata, <b>sem instabilidade</b></td><td><b>Precisa</b>, rejeita distúrbios</td></tr>
+          <tr><td>Desvantagens</td><td>Sensível a distúrbios, precisa de calibração</td><td>Mais cara e complexa, <b>pode instabilizar</b></td></tr>
+        </tbody>
+      </table></div>
+      <p><b>Manual</b> = homem + máquina (o operador fecha a malha). <b>Automático</b> = equipamentos fazem tudo (ex.: piloto automático). O termostato residencial é um controle <b>on-off em malha fechada</b>.</p>
+
+      <h3>Função de transferência</h3>
+      <p>G(s) = C(s)/R(s), razão entre as transformadas de Laplace da saída e da entrada com <b>condições iniciais nulas</b>; s = σ + jω. Ex.: RLC série, V<sub>C</sub>/V = (1/LC)/(s² + (R/L)s + 1/LC).</p>
+
+      <h3>Álgebra de diagrama de blocos</h3>
+      <div class="table-wrap"><table class="stack">
+        <thead><tr><th>Configuração</th><th>Equivalente</th></tr></thead>
+        <tbody>
+          <tr><td>Série (cascata)</td><td><b>G1·G2</b></td></tr>
+          <tr><td>Paralelo</td><td><b>G1 ± G2</b></td></tr>
+          <tr><td>Realimentação negativa</td><td><b>G / (1 + GH)</b></td></tr>
+          <tr><td>Realimentação positiva</td><td><b>G / (1 − GH)</b></td></tr>
+          <tr><td>Somador para antes de G</td><td>o outro sinal passa por <b>1/G</b></td></tr>
+          <tr><td>Ramificação para antes de G</td><td>o ramo passa por <b>G</b></td></tr>
+        </tbody>
+      </table></div>
+      <p>Exemplos: G = 10/(s+1) com H = 1 → <b>T = 10/(s+11)</b>. G = K/[s(s+2)] → <b>T = K/(s² + 2s + K)</b>. Truque com realimentação unitária: T = N/(D + N).</p>
+
+      <h3>Erros de medição</h3>
+      <ul>
+        <li><b>Grosseiro</b>: falha humana (ler/anotar errado).</li>
+        <li><b>Acidental</b>: variações aleatórias.</li>
+        <li><b>Inserção</b>: o instrumento altera a grandeza medida.</li>
+        <li><b>Paralaxe</b>: leitura em ângulo errado.</li>
+        <li><b>Zeragem</b>: instrumento não zerado.</li>
+      </ul>
+      <div class="callout warn"><span class="ct">⚠️ Pegadinha</span>Malha fechada <b>não</b> é “sempre melhor”: ela custa mais e pode ficar instável. E planta não é só o processo, é <b>atuador + processo</b>.</div>
+      <div class="week-foot"><button class="btn btn-primary practice" data-tema="a1">🎯 Praticar Aula 1</button><button class="btn" data-go="calc" data-lab="fb">🔢 Calcular realimentação</button></div>
+    </div>
+  </details>
+
+  <!-- ---------- AULA 2 ---------- -->
+  <details class="card week" id="aula2">
+    <summary><span class="num">2</span><span class="ttl"><b>Resposta no tempo</b><small>Polos e zeros, 1ª ordem, 2ª ordem, ζ, ωn, %UP, Tp, Ts, Tr</small></span></summary>
+    <div class="week-body">
+      <div class="callout"><span class="ct">💡 Ideia central</span>A posição dos <b>polos</b> define como o sistema responde. Polos da <b>entrada</b> geram a resposta <b>forçada</b>; polos do <b>sistema</b> geram a resposta <b>natural</b>. Um polo em −α gera e<sup>−αt</sup>: quanto mais à esquerda, mais rápido some.</div>
+
+      <h3>Polos, zeros e ordem</h3>
+      <ul>
+        <li><b>Polos</b> = raízes do denominador · <b>zeros</b> = raízes do numerador.</li>
+        <li><b>Ordem</b> = grau do denominador.</li>
+      </ul>
+
+      <h3>Sistema de 1ª ordem: G(s) = a/(s + a)</h3>
+      <div class="table-wrap"><table class="stack">
+        <thead><tr><th>Grandeza</th><th>Fórmula</th><th>Ex.: 5/(s+5)</th></tr></thead>
+        <tbody>
+          <tr><td>Constante de tempo (63%)</td><td>τ = 1/a</td><td>0,2 s</td></tr>
+          <tr><td>Tempo de subida (10–90%)</td><td>T<sub>r</sub> = 2,2/a</td><td>0,44 s</td></tr>
+          <tr><td>Tempo de acomodação (2%)</td><td>T<sub>s</sub> = 4/a</td><td>0,8 s</td></tr>
+          <tr><td>Valor final (degrau)</td><td>G(0)</td><td>1</td></tr>
+        </tbody>
+      </table></div>
+      <p>Ex.: 10/(s + 4) → τ = 0,25 s e valor final 10/4 = <b>2,5</b>. Motor CC (velocidade × tensão) é o exemplo clássico de 1ª ordem.</p>
+
+      <h3>Sistema de 2ª ordem: G(s) = ω<sub>n</sub>² / (s² + 2ζω<sub>n</sub>s + ω<sub>n</sub>²)</h3>
+      <p>Na forma b/(s² + as + b): <b>ω<sub>n</sub> = √b</b> e <b>ζ = a/(2√b)</b>. Polos: −ζω<sub>n</sub> ± jω<sub>n</sub>√(1−ζ²) = −σ ± jω<sub>d</sub>.</p>
+      <div class="table-wrap"><table class="stack">
+        <thead><tr><th>ζ</th><th>Classificação</th><th>Polos</th><th>Exemplo</th></tr></thead>
+        <tbody>
+          <tr><td>ζ = 0</td><td>Não amortecido</td><td>±jω<sub>n</sub> (imaginários)</td><td>16/(s² + 16)</td></tr>
+          <tr><td>0 &lt; ζ &lt; 1</td><td>Subamortecido</td><td>Complexos conjugados</td><td>9/(s² + 3s + 9)</td></tr>
+          <tr><td>ζ = 1</td><td>Criticamente amortecido</td><td>Reais iguais</td><td>25/(s² + 10s + 25)</td></tr>
+          <tr><td>ζ &gt; 1</td><td>Superamortecido</td><td>Reais distintos</td><td>4/(s² + 5s + 4)</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Especificações do subamortecido</h3>
+      <div class="table-wrap"><table class="stack">
+        <thead><tr><th>Grandeza</th><th>Fórmula</th></tr></thead>
+        <tbody>
+          <tr><td>Instante de pico</td><td>T<sub>p</sub> = π / (ω<sub>n</sub>√(1−ζ²)) = π/ω<sub>d</sub></td></tr>
+          <tr><td>Sobressinal</td><td>%UP = 100·e<sup>−ζπ/√(1−ζ²)</sup></td></tr>
+          <tr><td>ζ a partir do %UP</td><td>ζ = −ln(%UP/100) / √(π² + ln²(%UP/100))</td></tr>
+          <tr><td>Acomodação (2%)</td><td>T<sub>s</sub> = 4/(ζω<sub>n</sub>) = 4/σ</td></tr>
+          <tr><td>Subida</td><td>Tabela ω<sub>n</sub>T<sub>r</sub> × ζ (ζ = 0,5 → 1,638)</td></tr>
+          <tr><td>Ângulo do polo</td><td>cos θ = ζ</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout ok"><span class="ct">✅ Exemplos resolvidos</span><b>9/(s² + 3s + 9)</b>: ω<sub>n</sub> = 3, ζ = 0,5 → %UP ≈ 16,3%, T<sub>s</sub> ≈ 2,67 s, T<sub>p</sub> ≈ 1,21 s.<br><b>Polos −3 ± j7</b>: ω<sub>n</sub> = √58 ≈ 7,62, ζ ≈ 0,394, T<sub>s</sub> = 4/3 ≈ 1,33 s, T<sub>p</sub> = π/7 ≈ 0,449 s.<br><b>%UP = 20%</b> → ζ ≈ 0,456.</div>
+
+      <h3>Polos adicionais e zeros</h3>
+      <ul>
+        <li>Um 3º polo <b>≥ 5× mais à esquerda</b> que os dominantes pode ser desprezado.</li>
+        <li><b>Zero no SPE</b>: resposta mais rápida, ↓T<sub>p</sub> e ↑%UP (mais forte quanto mais perto dos polos).</li>
+        <li><b>Zero no SPD</b>: sistema de <b>fase não mínima</b>, a saída começa indo no sentido contrário.</li>
+      </ul>
+      <div class="callout warn"><span class="ct">⚠️ Pegadinha</span>T<sub>s</sub> usa a <b>parte real</b> do polo (σ) e T<sub>p</sub> usa a <b>parte imaginária</b> (ω<sub>d</sub>). E o %UP depende <b>só de ζ</b>.</div>
+      <div class="week-foot"><button class="btn btn-primary practice" data-tema="a2">🎯 Praticar Aula 2</button><button class="btn" data-go="calc" data-lab="p2">🔢 Calcular 2ª ordem</button></div>
+    </div>
+  </details>
+
+  <!-- ---------- AULA 3 ---------- -->
+  <details class="card week" id="aula3">
+    <summary><span class="num">3</span><span class="ttl"><b>Estabilidade e critério de Routh-Hurwitz</b><small>Estável, instável, marginal, regras rápidas, tabela, casos especiais e faixa de K</small></span></summary>
+    <div class="week-body">
+      <div class="callout"><span class="ct">💡 Ideia central</span>Estabilidade é a especificação <b>mais importante</b>: sem ela, nem resposta transitória nem erro em regime fazem sentido. Olha-se os polos de <b>malha fechada</b> (raízes de 1 + GH = 0).</div>
+
+      <h3>Definições</h3>
+      <div class="table-wrap"><table class="stack">
+        <thead><tr><th>Situação</th><th>Resposta natural</th><th>Polos de malha fechada</th></tr></thead>
+        <tbody>
+          <tr><td>Estável</td><td>→ 0 quando t → ∞</td><td>Todos no <b>SPE</b></td></tr>
+          <tr><td>Instável</td><td>Cresce sem limite</td><td>Algum no <b>SPD</b> ou <b>repetido</b> no eixo jω</td></tr>
+          <tr><td>Marginal</td><td>Oscila com amplitude constante</td><td><b>Simples</b> no eixo jω, resto no SPE</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>BIBO</b>: toda entrada limitada gera saída limitada.</p>
+
+      <h3>Regras rápidas (só olhando os coeficientes)</h3>
+      <ul>
+        <li><b>Sinais diferentes</b> → instável.</li>
+        <li><b>Falta alguma potência</b> → instável ou, no máximo, marginal.</li>
+        <li><b>Todos presentes e positivos</b> → <b>inconclusivo</b> (para ordem ≥ 3): aplique Routh. Em 1ª e 2ª ordem isso já garante estabilidade.</li>
+      </ul>
+
+      <h3>Montando a tabela de Routh</h3>
+      <ol>
+        <li>Linha sⁿ: coeficientes a<sub>n</sub>, a<sub>n−2</sub>, a<sub>n−4</sub>… · Linha sⁿ⁻¹: a<sub>n−1</sub>, a<sub>n−3</sub>…</li>
+        <li>Cada novo elemento: <b>b = (a·d − c·e)/a</b> usando a 1ª coluna das duas linhas de cima (“produto cruzado ÷ pivô”).</li>
+        <li>Pode multiplicar/dividir uma linha por constante <b>positiva</b>.</li>
+        <li><b>Nº de trocas de sinal na 1ª coluna = nº de polos no SPD.</b></li>
+      </ol>
+      <div class="callout ok"><span class="ct">✅ Exemplo da aula</span>G = 1000/[(s+2)(s+3)(s+5)] → <b>s³ + 10s² + 31s + 1030</b>. 1ª coluna: 1, 10 (÷10 → 1), −72, 103 → <b>2 trocas → 2 polos no SPD → instável</b>.</div>
+
+      <h3>Casos especiais</h3>
+      <ul>
+        <li><b>Zero só na 1ª coluna</b>: troque por <b>ε</b> (pequeno, positivo) e analise o sinal no limite.</li>
+        <li><b>Linha inteira de zeros</b>: monte o <b>polinômio auxiliar</b> com a linha de cima, derive e use os coeficientes da derivada. Indica raízes simétricas (ex.: ±jω).</li>
+      </ul>
+
+      <h3>Projeto: faixa de K</h3>
+      <p>Mantém K literal na tabela e exige <b>1ª coluna &gt; 0</b>; resolve as inequações e faz a interseção.</p>
+      <div class="table-wrap"><table class="stack">
+        <thead><tr><th>Malha aberta / eq. característica</th><th>Faixa de estabilidade</th></tr></thead>
+        <tbody>
+          <tr><td>K/[s(s+7)(s+11)] → s³ + 18s² + 77s + K</td><td><b>0 &lt; K &lt; 1386</b></td></tr>
+          <tr><td>K/[s(s+1)²] → s³ + 2s² + s + K</td><td><b>0 &lt; K &lt; 2</b> (em K = 2 oscila com ω = 1)</td></tr>
+          <tr><td>Lista Q3: s⁴ + 3s³ + 3s² + 2s + K</td><td><b>0 &lt; K &lt; 14/9 ≈ 1,556</b></td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout warn"><span class="ct">⚠️ Pegadinha</span>Coeficientes todos positivos <b>não</b> garantem estabilidade: s⁴ + 2s³ + 3s² + 4s + 5 (Lista Q2) tem <b>2 polos no SPD</b>. Routh conta os polos por região, mas <b>não diz onde estão</b>.</div>
+      <div class="week-foot"><button class="btn btn-primary practice" data-tema="a3">🎯 Praticar Aula 3</button><button class="btn" data-go="calc" data-lab="rt">🔢 Abrir Routh</button></div>
+    </div>
+  </details>
+
+  <!-- ---------- AULA 4 ---------- -->
+  <details class="card week" id="aula4">
+    <summary><span class="num">4</span><span class="ttl"><b>Erro em regime e controladores</b><small>Tipo, Kp/Kv/Ka, on-off, P, I, D, PID, tabela de efeitos e Ziegler-Nichols</small></span></summary>
+    <div class="week-body">
+      <div class="callout"><span class="ct">💡 Ideia central</span>As 3 especificações: <b>resposta transitória, estabilidade e erro em regime</b>. O erro em regime é o que sobra entre a referência e a saída depois que o transitório passa — e só faz sentido se o sistema for <b>estável</b>.</div>
+
+      <h3>Erro em regime permanente</h3>
+      <ul>
+        <li>E(s) = R(s) − C(s) = <b>R(s)[1 − T(s)]</b>.</li>
+        <li>Teorema do valor final: <b>e(∞) = lim<sub>s→0</sub> s·E(s)</b>.</li>
+        <li>Realimentação unitária: E = R/(1 + G).</li>
+        <li><b>Tipo</b> = nº de polos na <b>origem</b> da FT de malha aberta.</li>
+        <li>Entradas de teste: degrau R/s (posição), rampa R/s² (velocidade), parábola R/s³ (aceleração).</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Entrada</th><th class="n">Tipo 0</th><th class="n">Tipo 1</th><th class="n">Tipo 2</th></tr></thead>
+        <tbody>
+          <tr><td>Degrau</td><td class="n">1/(1 + K<sub>p</sub>)</td><td class="n">0</td><td class="n">0</td></tr>
+          <tr><td>Rampa</td><td class="n">∞</td><td class="n">1/K<sub>v</sub></td><td class="n">0</td></tr>
+          <tr><td>Parábola</td><td class="n">∞</td><td class="n">∞</td><td class="n">1/K<sub>a</sub></td></tr>
+        </tbody>
+      </table></div>
+      <p>K<sub>p</sub> = lim G · K<sub>v</sub> = lim s·G · K<sub>a</sub> = lim s²·G (s → 0). Exemplos: 10/[(s+1)(s+2)] degrau → <b>1/6</b>; 10/[s(s+5)] rampa → <b>0,5</b>; T = 5/(s² + 7s + 10) degrau → 1 − 5/10 = <b>0,5</b>.</p>
+
+      <h3>Controlador liga-desliga (on-off)</h3>
+      <p>Saída só <b>0% ou 100%</b>; a variável <b>oscila</b> em torno do setpoint. Simples e barato; usado em processos lentos (aquecimento, refrigeração, nível, compressores). Modos de operação de um controlador: <b>automático</b> (malha fechada) e <b>manual</b> (malha aberta).</p>
+
+      <h3>Ações P, I e D</h3>
+      <div class="table-wrap"><table class="stack">
+        <thead><tr><th>Ação</th><th>Equação</th><th>Características</th></tr></thead>
+        <tbody>
+          <tr><td>P</td><td>u = K<sub>p</sub>·e + u<sub>0</sub></td><td>Rápida, reduz o erro, mas deixa <b>off-set</b>. Ex.: erro 20% → saída 60% ⇒ K<sub>p</sub> = 3. K<sub>p</sub> alto → instabilidade/saturação.</td></tr>
+          <tr><td>I</td><td>u<sub>i</sub>(n) = K<sub>i</sub>T·e(n) + u<sub>i</sub>(n−1)</td><td><b>Elimina o off-set</b> (reset); lenta; não tira o pico; K<sub>i</sub> alto oscila. Não se usa sozinha.</td></tr>
+          <tr><td>D</td><td>u<sub>d</sub>(n) = (K<sub>d</sub>/T)[e(n) − e(n−1)]</td><td><b>Antecipa</b>, reduz oscilação, <b>amplifica ruído</b>, não zera o erro. Nunca sozinha. Degrau no SP gera “chute” derivativo.</td></tr>
+        </tbody>
+      </table></div>
+      <p>PID na frequência: <b>G<sub>c</sub>(s) = K<sub>c</sub>[1 + 1/(T<sub>i</sub>s) + T<sub>d</sub>s]</b>.</p>
+
+      <h3>Tabela de efeitos (aumentar o ganho)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Ganho ↑</th><th>T<sub>r</sub></th><th>%UP</th><th>T<sub>s</sub></th><th>Erro</th></tr></thead>
+        <tbody>
+          <tr><td>K<sub>p</sub></td><td>↓</td><td>↑</td><td>~</td><td>↓</td></tr>
+          <tr><td>K<sub>i</sub></td><td>↓</td><td>↑</td><td>↑</td><td>elimina</td></tr>
+          <tr><td>K<sub>d</sub></td><td>~</td><td>↓</td><td>↓</td><td>~</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Sintonia de Ziegler-Nichols</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Método</th><th>Controlador</th><th class="n">K<sub>p</sub></th><th class="n">T<sub>i</sub></th><th class="n">T<sub>d</sub></th></tr></thead>
+        <tbody>
+          <tr><td rowspan="3">1º · curva de reação (L, T)</td><td>P</td><td class="n">T/L</td><td class="n">∞</td><td class="n">0</td></tr>
+          <tr><td>PI</td><td class="n">0,9T/L</td><td class="n">L/0,3</td><td class="n">0</td></tr>
+          <tr><td>PID</td><td class="n">1,2T/L</td><td class="n">2L</td><td class="n">0,5L</td></tr>
+          <tr><td rowspan="3">2º · oscilação (K<sub>u</sub>, P<sub>u</sub>)</td><td>P</td><td class="n">0,5K<sub>u</sub></td><td class="n">∞</td><td class="n">0</td></tr>
+          <tr><td>PI</td><td class="n">0,45K<sub>u</sub></td><td class="n">P<sub>u</sub>/1,2</td><td class="n">0</td></tr>
+          <tr><td>PID</td><td class="n">0,6K<sub>u</sub></td><td class="n">P<sub>u</sub>/2</td><td class="n">P<sub>u</sub>/8</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><b>1º método</b>: malha aberta (manual), degrau na saída do controlador, curva em S, <b>tangente no ponto de inflexão</b> → atraso L e constante T. Ex.: L = 2, T = 10 → PID 6 / 4 / 1.</li>
+        <li><b>2º método</b>: malha fechada só com P (T<sub>i</sub> = ∞, T<sub>d</sub> = 0), aumenta K<sub>p</sub> até a <b>oscilação sustentada</b> → K<sub>u</sub> e P<sub>u</sub>. Ex.: K<sub>u</sub> = 10, P<sub>u</sub> = 4 → PID 6 / 2 / 0,5.</li>
+        <li><b>Ajuste fino</b> é sempre necessário: as tabelas são empíricas (1ª aproximação, sobressinal ≈ 25%). Variantes: Cohen-Coon e CHR (0% ou 20% de sobressinal).</li>
+      </ul>
+      <div class="callout warn"><span class="ct">⚠️ Pegadinha</span>Antes de usar a tabela de erro, <b>confira a estabilidade</b>. Na Lista Q5, G = 15/[s(s+1)(s+2)] é tipo 1 (erro de tabela = 0), mas a malha fechada s³ + 3s² + 2s + 15 é <b>instável</b> (Routh dá −3).</div>
+      <div class="week-foot"><button class="btn btn-primary practice" data-tema="a4">🎯 Praticar Aula 4</button><button class="btn" data-go="calc" data-lab="er">🔢 Calcular erro</button><button class="btn" data-go="calc" data-lab="zn">🔢 Ziegler-Nichols</button></div>
+    </div>
+  </details>
+</section>
+
+<!-- ======================= FÓRMULAS ======================= -->
+<section class="view" id="view-formulas">
+  <h2 class="section-title">Folha de fórmulas</h2>
+  <p class="lead">Tudo que envolve conta na disciplina, com exemplos das aulas e da lista.</p>
+  <div class="grid">
+    <div class="card f-card"><h3>Realimentação</h3><span class="formula"><b>T = G / (1 ± GH)</b></span><p>+ para realimentação negativa. Unitária: T = N/(D + N). 10/(s+1) → 10/(s+11).</p></div>
+    <div class="card f-card"><h3>Série e paralelo</h3><span class="formula"><b>G1·G2 · G1 ± G2</b></span><p>Mover somador para antes de G → 1/G; mover ramificação para antes de G → G.</p></div>
+    <div class="card f-card"><h3>1ª ordem a/(s + a)</h3><span class="formula"><b>τ = 1/a · Tr = 2,2/a · Ts = 4/a</b></span><p>5/(s+5): τ = 0,2 s, Tr = 0,44 s, Ts = 0,8 s. Valor final = G(0).</p></div>
+    <div class="card f-card"><h3>2ª ordem b/(s² + as + b)</h3><span class="formula"><b>ωn = √b · ζ = a / (2√b)</b></span><p>9/(s² + 3s + 9): ωn = 3, ζ = 0,5.</p></div>
+    <div class="card f-card"><h3>Instante de pico</h3><span class="formula"><b>Tp = π / (ωn√(1 − ζ²)) = π/ωd</b></span><p>Polos −3 ± j7 → π/7 ≈ 0,449 s.</p></div>
+    <div class="card f-card"><h3>Sobressinal</h3><span class="formula"><b>%UP = 100·e<sup>−ζπ/√(1−ζ²)</sup></b></span><p>ζ = 0,5 → 16,3%. Inverso: ζ = −ln(UP)/√(π² + ln²(UP)); 20% → 0,456.</p></div>
+    <div class="card f-card"><h3>Acomodação (2%)</h3><span class="formula"><b>Ts = 4 / (ζωn) = 4/σ</b></span><p>σ = parte real do polo. −3 ± j7 → 1,33 s.</p></div>
+    <div class="card f-card"><h3>Ângulo do polo</h3><span class="formula"><b>cos θ = ζ</b></span><p>Polos na mesma reta radial têm o mesmo ζ e o mesmo %UP.</p></div>
+    <div class="card f-card"><h3>Routh: elemento novo</h3><span class="formula"><b>b = (a·d − c·e) / a</b></span><p>a = pivô (1ª coluna da linha de cima). Trocas de sinal na 1ª coluna = polos no SPD.</p></div>
+    <div class="card f-card"><h3>Erro em regime</h3><span class="formula"><b>E = R(1 − T) · e(∞) = lim<sub>s→0</sub> s·E</b></span><p>Unitária: E = R/(1 + G). Só vale se a malha fechada for estável.</p></div>
+    <div class="card f-card"><h3>Constantes de erro</h3><span class="formula"><b>Kp = lim G · Kv = lim sG · Ka = lim s²G</b></span><p>Degrau 1/(1+Kp) · rampa 1/Kv · parábola 1/Ka.</p></div>
+    <div class="card f-card"><h3>Ação P</h3><span class="formula"><b>u = Kp·e + u<sub>0</sub></b></span><p>u<sub>0</sub> = off-set. Erro 20% → saída 60% ⇒ Kp = 3.</p></div>
+    <div class="card f-card"><h3>Ações I e D discretas</h3><span class="formula"><b>u<sub>i</sub>(n) = Ki·T·e(n) + u<sub>i</sub>(n−1)</b></span><p>u<sub>d</sub>(n) = (Kd/T)·[e(n) − e(n−1)].</p></div>
+    <div class="card f-card"><h3>PID</h3><span class="formula"><b>Gc(s) = Kc[1 + 1/(Ti·s) + Td·s]</b></span><p>Ki = Kc/Ti e Kd = Kc·Td.</p></div>
+    <div class="card f-card"><h3>ZN 1 (curva de reação)</h3><span class="formula"><b>PID: Kp = 1,2T/L · Ti = 2L · Td = 0,5L</b></span><p>P: T/L · PI: 0,9T/L e L/0,3. L = 2, T = 10 → 6, 4, 1.</p></div>
+    <div class="card f-card"><h3>ZN 2 (oscilação)</h3><span class="formula"><b>PID: Kp = 0,6Ku · Ti = Pu/2 · Td = Pu/8</b></span><p>P: 0,5Ku · PI: 0,45Ku e Pu/1,2. Ku = 10, Pu = 4 → 6, 2, 0,5.</p></div>
+  </div>
+</section>
+
+<!-- ======================= QUIZ ======================= -->
+<section class="view" id="view-quiz">
+  <h2 class="section-title">Quiz</h2>
+  <div id="quiz-setup">
+    <p class="lead">Escolha um conjunto. A resposta e a explicação aparecem assim que você marca. As alternativas são embaralhadas.</p>
+    <div class="options-grid" id="quiz-options"></div>
+  </div>
+  <div id="quiz-area" class="hidden"></div>
+</section>
+
+<!-- ======================= SIMULADO ======================= -->
+<section class="view" id="view-simulado">
+  <h2 class="section-title">Simulado</h2>
+  <div id="sim-setup" class="card">
+    <p>Questões sorteadas, sem mostrar a resposta na hora. No fim você recebe nota (0–10), desempenho por aula e a correção comentada.</p>
+    <div class="row">
+      <div class="field"><label for="sim-n">Quantidade de questões</label>
+        <select id="sim-n"><option value="10">10 questões</option><option value="20" selected>20 questões</option><option value="30">30 questões</option><option value="50">50 questões</option></select></div>
+      <div class="field"><label for="sim-tema">Conteúdo</label>
+        <select id="sim-tema"><option value="">Todas as aulas</option></select></div>
+    </div>
+    <button class="btn btn-primary" id="sim-start">▶ Iniciar simulado</button>
+  </div>
+  <div id="sim-area" class="hidden"></div>
+</section>
+
+<!-- ======================= FLASHCARDS ======================= -->
+<section class="view" id="view-flash">
+  <h2 class="section-title">Flashcards</h2>
+  <p class="lead">Tente lembrar a resposta e toque no cartão para conferir. No computador: <code>espaço</code> vira, <code>← →</code> navegam.</p>
+  <div class="flash-wrap">
+    <div class="card flashcard" id="flashcard" role="button" tabindex="0" aria-label="Virar cartão">
+      <span class="side-label" id="flash-side">Pergunta</span>
+      <div class="front" id="flash-front"></div>
+      <div class="back" id="flash-back"></div>
+      <span class="tap">toque para virar</span>
+    </div>
+    <div class="flash-ctrl">
+      <button class="btn" id="flash-prev">← Anterior</button>
+      <span id="flash-count">1 / 1</span>
+      <button class="btn btn-primary" id="flash-next">Próximo →</button>
+    </div>
+    <div class="flash-extra"><button class="btn btn-sm" id="flash-shuffle">🔀 Embaralhar</button></div>
+  </div>
+</section>
+
+<!-- ======================= DISCURSIVAS ======================= -->
+<section class="view" id="view-disc">
+  <h2 class="section-title">Lista de Exercícios – 2º bimestre</h2>
+  <p class="lead">Todas as questões da lista, mais perguntas de revisão. Resolva no papel (ou escreva aqui — fica salvo no navegador), depois compare com a resposta-modelo e marque os pontos-chave que você citou.</p>
+  <div class="callout"><span class="ct">📄 Para imprimir</span>Revisão da lista em <b>uma única folha A4</b>: <a href="revisao-lista-2bim.pdf" target="_blank" rel="noopener">baixar PDF</a> · <a href="revisao.html" target="_blank" rel="noopener">ver versão HTML</a>.</div>
+  <div class="chips" id="disc-filter"></div>
+  <div id="disc-list"></div>
+</section>
+
+<!-- ======================= CALCULADORAS ======================= -->
+<section class="view" id="view-calc">
+  <h2 class="section-title">Calculadoras</h2>
+  <p class="lead">Mude os valores e veja o resultado na hora. Os valores iniciais são exemplos das aulas e da lista. Coeficientes: do <b>maior</b> para o <b>menor</b> grau, separados por espaço (use 0 para potências que faltam).</p>
+  <div class="chips" id="lab-tabs">
+    <button data-lab="rt" class="active">Routh-Hurwitz</button>
+    <button data-lab="p2">2ª ordem</button>
+    <button data-lab="zu">ζ ↔ %UP</button>
+    <button data-lab="p1">1ª ordem</button>
+    <button data-lab="er">Erro em regime</button>
+    <button data-lab="fb">Realimentação</button>
+    <button data-lab="zn">Ziegler-Nichols</button>
+  </div>
+
+  <div class="lab card calc" id="lab-rt">
+    <h3>Critério de Routh-Hurwitz</h3>
+    <p class="desc">Digite a equação característica. Pode usar <b>K</b> nos coeficientes (ex.: <code>K</code>, <code>2K</code>, <code>K+1</code>): a calculadora mostra a tabela para o K escolhido e procura a <b>faixa de K estável</b>.</p>
+    <div class="row">
+      <div class="field"><label for="rt-p">Coeficientes</label><input type="text" id="rt-p" value="1 3 3 2 K" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="rt-k">Valor de K</label><input type="number" id="rt-k" value="1" step="any"></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 .8rem">
+      <button type="button" class="btn btn-sm" data-rt="1 2 3 4 5">Lista Q2</button>
+      <button type="button" class="btn btn-sm" data-rt="1 3 3 2 K">Lista Q3</button>
+      <button type="button" class="btn btn-sm" data-rt="1 3 2 15">Lista Q5</button>
+      <button type="button" class="btn btn-sm" data-rt="1 18 77 K">K/s(s+7)(s+11)</button>
+      <button type="button" class="btn btn-sm" data-rt="1 10 31 1030">1000/(s+2)(s+3)(s+5)</button>
+    </div>
+    <div class="table-wrap"><table id="rt-tab"></table></div>
+    <div class="result" id="rt-res"></div>
+  </div>
+
+  <div class="lab card calc hidden" id="lab-p2">
+    <h3>Sistema de 2ª ordem: G(s) = K / (s² + a·s + b)</h3>
+    <p class="desc">Calcula ω<sub>n</sub>, ζ, classificação, polos, T<sub>p</sub>, %UP, T<sub>s</sub> e T<sub>r</sub> (pela tabela). Padrão: polos −3 ± j7.</p>
+    <div class="row">
+      <div class="field"><label for="p2-k">K (numerador)</label><input type="number" id="p2-k" value="58" step="any"></div>
+      <div class="field"><label for="p2-a">a (coef. de s)</label><input type="number" id="p2-a" value="6" step="any"></div>
+      <div class="field"><label for="p2-b">b (termo independente)</label><input type="number" id="p2-b" value="58" step="any"></div>
+    </div>
+    <div class="result" id="p2-res"></div>
+  </div>
+
+  <div class="lab card calc hidden" id="lab-zu">
+    <h3>ζ ↔ %UP (projeto)</h3>
+    <p class="desc">Do sobressinal desejado para ζ — e, com um T<sub>s</sub> desejado, onde colocar os polos. Ou de ζ para %UP.</p>
+    <div class="row">
+      <div class="field"><label for="zu-up">%UP desejado</label><input type="number" id="zu-up" value="20" min="0" max="100" step="any"></div>
+      <div class="field"><label for="zu-ts">T<sub>s</sub> desejado (s)</label><input type="number" id="zu-ts" value="2" min="0" step="any"></div>
+      <div class="field"><label for="zu-z">ζ (para calcular %UP)</label><input type="number" id="zu-z" value="0.5" min="0" step="any"></div>
+    </div>
+    <div class="result" id="zu-res"></div>
+  </div>
+
+  <div class="lab card calc hidden" id="lab-p1">
+    <h3>Sistema de 1ª ordem: G(s) = K / (s + a)</h3>
+    <p class="desc">τ, T<sub>r</sub>, T<sub>s</sub> e valor final para degrau unitário.</p>
+    <div class="row">
+      <div class="field"><label for="p1-k">K (numerador)</label><input type="number" id="p1-k" value="5" step="any"></div>
+      <div class="field"><label for="p1-a">a (polo em −a)</label><input type="number" id="p1-a" value="5" step="any"></div>
+    </div>
+    <div class="result" id="p1-res"></div>
+  </div>
+
+  <div class="lab card calc hidden" id="lab-er">
+    <h3>Erro em regime (realimentação unitária)</h3>
+    <p class="desc">G(s) de malha aberta = ganho × N(s)/D(s). Mostra o tipo, K<sub>p</sub>, K<sub>v</sub>, K<sub>a</sub>, os erros e avisa se a malha fechada for <b>instável</b>. Padrão: Lista Q5.</p>
+    <div class="row">
+      <div class="field"><label for="er-n">Numerador N(s)</label><input type="text" id="er-n" value="15" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="er-d">Denominador D(s)</label><input type="text" id="er-d" value="1 3 2 0" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="er-k">Ganho do controlador P</label><input type="number" id="er-k" value="1" step="any"></div>
+      <div class="field"><label for="er-a">Amplitude da entrada</label><input type="number" id="er-a" value="1" step="any"></div>
+    </div>
+    <div class="result" id="er-res"></div>
+  </div>
+
+  <div class="lab card calc hidden" id="lab-fb">
+    <h3>Realimentação: T = G / (1 ± GH)</h3>
+    <p class="desc">Numeradores e denominadores como coeficientes. Padrão: G = 10/(s + 1), H = 1.</p>
+    <div class="row">
+      <div class="field"><label for="fb-gn">G: numerador</label><input type="text" id="fb-gn" value="10" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="fb-gd">G: denominador</label><input type="text" id="fb-gd" value="1 1" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="fb-hn">H: numerador</label><input type="text" id="fb-hn" value="1" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="fb-hd">H: denominador</label><input type="text" id="fb-hd" value="1" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="fb-sg">Realimentação</label><select id="fb-sg"><option value="-">Negativa</option><option value="+">Positiva</option></select></div>
+    </div>
+    <div class="result" id="fb-res"></div>
+  </div>
+
+  <div class="lab card calc hidden" id="lab-zn">
+    <h3>Sintonia de Ziegler-Nichols</h3>
+    <h4>1º método · curva de reação</h4>
+    <div class="row">
+      <div class="field"><label for="zn-l">Atraso L (s)</label><input type="number" id="zn-l" value="2" min="0" step="any"></div>
+      <div class="field"><label for="zn-t">Constante de tempo T (s)</label><input type="number" id="zn-t" value="10" min="0" step="any"></div>
+    </div>
+    <div class="table-wrap"><table id="zn1-tab"></table></div>
+    <h4 style="margin-top:1.2rem">2º método · oscilação sustentada</h4>
+    <div class="row">
+      <div class="field"><label for="zn-ku">Ganho crítico Ku</label><input type="number" id="zn-ku" value="10" min="0" step="any"></div>
+      <div class="field"><label for="zn-pu">Período crítico Pu (s)</label><input type="number" id="zn-pu" value="4" min="0" step="any"></div>
+    </div>
+    <div class="table-wrap"><table id="zn2-tab"></table></div>
+    <p class="small muted" style="margin-top:.8rem">Lembre: são valores iniciais empíricos — sempre é preciso ajuste fino.</p>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="muted">© <span id="ano">2026</span> Luan Kairo de Souza das Neves · Material de estudo baseado nas aulas do Prof. Matheus Bassani Luchini (Sistemas de Controle I).</p>
+    <p class="muted"><a href="/estudos/engenharia/">Matérias de Engenharia</a> · <a href="/estudos/">Áreas</a> · <a href="https://luan-k10.github.io/">Portfólio</a> · <a href="https://github.com/luan-k10">GitHub</a> · <a href="https://www.linkedin.com/in/luankairo/">LinkedIn</a></p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.querySelectorAll('[data-rt]').forEach(b => b.addEventListener('click', () => {
+    const p = document.getElementById('rt-p');
+    p.value = b.dataset.rt;
+    p.dispatchEvent(new Event('input'));
+  }));
+</script>
+</body>
+</html>
