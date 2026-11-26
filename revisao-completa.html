@@ -5,37 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revisão completa · 2º bim · Sistemas de Controle I</title>
 <style>
-  @page { size: A4; margin: 7mm 8mm; }
+  @page { size: A4; margin: 6mm 7mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 8.4pt/1.32 "Segoe UI", system-ui, Arial, sans-serif; color: #1b1b1f; background: #fff; }
-  .page { max-width: 194mm; margin: 0 auto; }
+  body { margin: 0; font: 9.15pt/1.3 "Segoe UI", system-ui, Arial, sans-serif; color: #1b1b1f; background: #fff; }
+  .page { max-width: 196mm; margin: 0 auto; }
   .page + .page { break-before: page; }
-  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 4mm; border-bottom: 2px solid #6e1423; padding-bottom: 1.2mm; margin-bottom: 1.8mm; }
-  header h1 { font-size: 12.5pt; margin: 0; color: #6e1423; letter-spacing: -.2px; }
-  header p { margin: 0; font-size: 7pt; color: #555; text-align: right; }
-  .cols { column-count: 2; column-gap: 4mm; }
-  .box { break-inside: avoid; border: 1px solid #e3d3d6; border-left: 3px solid #6e1423; border-radius: 2mm; padding: 1.4mm 2mm; margin: 0 0 1.7mm; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 4mm; border-bottom: 2px solid #6e1423; padding-bottom: 1mm; margin-bottom: 1.5mm; }
+  header h1 { font-size: 13pt; margin: 0; color: #6e1423; letter-spacing: -.2px; white-space: nowrap; }
+  header p { margin: 0; font-size: 7.3pt; color: #555; text-align: right; }
+  .cols { column-count: 2; column-gap: 3.5mm; }
+  .box { break-inside: avoid; border: 1px solid #e3d3d6; border-left: 3px solid #6e1423; border-radius: 1.8mm; padding: 1.3mm 2mm; margin: 0 0 1.7mm; }
   .box.f { border-left-color: #2f6f4f; background: #f6faf7; }
   .box.w { border-left-color: #b26b00; background: #fff8ec; }
   .box.e { border-left-color: #2b4f8a; background: #f4f7fc; }
-  h2 { font-size: 9.3pt; margin: 0 0 .7mm; color: #6e1423; }
+  .box.q { border-left-color: #6e1423; background: #fbf5f6; }
+  h2 { font-size: 10pt; margin: 0 0 .6mm; color: #6e1423; }
   .f h2 { color: #2f6f4f; } .w h2 { color: #8a5200; } .e h2 { color: #2b4f8a; }
-  p { margin: .35mm 0; }
-  ul, ol { margin: .35mm 0; padding-left: 3.8mm; } li { margin: 0 0 .2mm; }
-  table { border-collapse: collapse; width: 100%; margin: .7mm 0; font-size: 7.9pt; }
-  th, td { border: 1px solid #d9c8cb; padding: .3mm 1mm; text-align: center; vertical-align: top; }
+  .q h2::before { content: "✍ "; }
+  .qn { display: inline-block; background: #6e1423; color: #fff; border-radius: .8mm; padding: 0 .8mm; font-size: 7.6pt; font-weight: 700; margin-left: 1mm; vertical-align: 1px; }
+  p { margin: .25mm 0; }
+  ul, ol { margin: .25mm 0; padding-left: 3.6mm; } li { margin: 0 0 .1mm; }
+  table { border-collapse: collapse; width: 100%; margin: .6mm 0; font-size: 8.8pt; }
+  th, td { border: 1px solid #d9c8cb; padding: .2mm .9mm; text-align: center; vertical-align: top; }
   th { background: #f4e9eb; }
   td:first-child, th:first-child { text-align: left; }
   .e th { background: #e6edf8; } .e td, .e th { border-color: #c9d5ea; }
   .f th { background: #e5f1ea; } .f td, .f th { border-color: #c6ddd0; }
   b { color: #000; }
-  .k { font-family: Consolas, "Cascadia Mono", monospace; font-size: 7.6pt; white-space: nowrap; }
-  .eq { display: block; text-align: center; font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.4pt; margin: .6mm 0; color: #000; }
+  .k { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.5pt; }
+  .eq { display: block; text-align: center; font-family: Consolas, "Cascadia Mono", monospace; font-size: 9.3pt; margin: .5mm 0; color: #000; }
   .ans { background: #6e1423; color: #fff; border-radius: 1mm; padding: 0 1mm; font-weight: 700; white-space: nowrap; }
-  .tag { display: inline-block; background: #6e1423; color: #fff; border-radius: 1mm; padding: 0 1mm; font-weight: 700; font-size: 7.4pt; }
-  .flow { text-align: center; font-weight: 600; margin: .6mm 0; }
-  footer { margin-top: 1mm; font-size: 6.4pt; color: #777; text-align: center; }
-  @media screen { body { background: #eee; padding: 10px; } .page { background: #fff; padding: 7mm 8mm; box-shadow: 0 2px 10px rgba(0,0,0,.15); max-width: 210mm; margin-bottom: 10px; } }
+  footer { margin-top: .8mm; font-size: 6.6pt; color: #777; text-align: center; }
+  @media screen { body { background: #eee; padding: 10px; } .page { background: #fff; padding: 6mm 7mm; box-shadow: 0 2px 10px rgba(0,0,0,.15); max-width: 210mm; margin-bottom: 10px; } }
 </style>
 </head>
 <body>
@@ -44,58 +45,41 @@
 <div class="page">
 <header>
   <h1>Controle I · Revisão completa · 2º bim</h1>
-  <p>Prof. Matheus Bassani Luchini · teoria das Aulas 3 e 4 (base das Aulas 1–2)<br>pág. 1 estabilidade · pág. 2 erro e controladores · pág. 3 lista resolvida</p>
+  <p>Prof. Matheus Bassani Luchini · teoria das Aulas 3–4 + Lista do 2º bim resolvida<br>Frente: estabilidade (Q1–Q3) · Verso: erro em regime e controladores (Q4–Q8)</p>
 </header>
 <div class="cols">
 
 <div class="box e">
-  <h2>Base: as 3 especificações de um sistema de controle</h2>
-  <ol>
-    <li><b>Estabilidade</b> — a mais importante: sem ela, nada mais faz sentido.</li>
-    <li><b>Resposta transitória</b> — como a saída chega ao valor final (%UP, Tp, Ts, Tr).</li>
-    <li><b>Erro em regime permanente</b> — quanto sobra entre referência e saída depois do transitório.</li>
-  </ol>
-  <p class="flow">R(s) → (Σ) → E(s) → [G(s)] → C(s), com H(s) realimentando</p>
-  <p><b>Malha fechada</b>: <span class="k">T = G/(1 + GH)</span> · unitária (H = 1): <span class="k">T = G/(1 + G) = N/(D + N)</span>.</p>
-  <p><b>Equação característica</b>: <span class="k">1 + G(s)H(s) = 0</span> → suas raízes são os <b>polos de malha fechada</b>, que decidem tudo.</p>
-</div>
-
-<div class="box e">
-  <h2>Base: polos e resposta</h2>
-  <ul>
-    <li>Polo em −α gera <span class="k">e<sup>−αt</sup></span>: quanto mais à <b>esquerda</b>, mais rápido some.</li>
-    <li>Polos complexos <span class="k">−σ ± jω<sub>d</sub></span> geram oscilação amortecida: σ dá o decaimento (Ts = 4/σ), ω<sub>d</sub> a oscilação (Tp = π/ω<sub>d</sub>).</li>
-    <li>Polo no <b>SPD</b> (parte real &gt; 0) → <span class="k">e<sup>+αt</sup></span> cresce sem limite.</li>
-    <li>Polo no <b>eixo jω</b> → seno de amplitude constante.</li>
-  </ul>
+  <h2>Base: malha fechada e polos</h2>
+  <p>3 especificações: <b>estabilidade</b> (a mais importante), <b>resposta transitória</b> (%UP, Tp, Ts, Tr) e <b>erro em regime</b>.</p>
+  <p><b>Malha fechada</b>: <span class="k">T = G/(1 + GH)</span> · unitária: <span class="k">T = G/(1 + G) = N/(D + N)</span>. <b>Equação característica</b>: <span class="k">1 + GH = 0</span> → raízes = <b>polos de MF</b>.</p>
+  <p>Polo em −α → <span class="k">e<sup>−αt</sup></span> (mais à esquerda = mais rápido) · complexos −σ ± jω<sub>d</sub> → oscilação amortecida (Ts = 4/σ, Tp = π/ω<sub>d</sub>) · polo no <b>SPD</b> → <span class="k">e<sup>+αt</sup></span> cresce · no <b>eixo jω</b> → seno constante.</p>
 </div>
 
 <div class="box">
   <h2>1 · Definições de estabilidade</h2>
   <table>
     <tr><th>Situação</th><th>Resposta natural</th><th>Polos de MF</th></tr>
-    <tr><td><b>Estável</b></td><td>→ 0 quando t → ∞</td><td>todos no SPE</td></tr>
-    <tr><td><b>Instável</b></td><td>cresce sem limite</td><td>algum no SPD, ou repetido no eixo jω</td></tr>
-    <tr><td><b>Marginal</b></td><td>oscila com amplitude constante</td><td>simples no eixo jω, o resto no SPE</td></tr>
+    <tr><td><b>Estável</b></td><td>→ 0</td><td>todos no SPE</td></tr>
+    <tr><td><b>Instável</b></td><td>cresce sem limite</td><td>algum no SPD ou repetido em jω</td></tr>
+    <tr><td><b>Marginal</b></td><td>oscila, amplitude constante</td><td>simples em jω, resto no SPE</td></tr>
   </table>
-  <p><b>BIBO</b>: estável se <b>toda entrada limitada</b> gera <b>saída limitada</b>. Instável se existir alguma entrada limitada que gere saída ilimitada.</p>
-  <p>Na prática o instável é perigoso: a saída cresce até saturar, danificar o equipamento ou atingir um batente.</p>
+  <p><b>BIBO</b>: estável se toda entrada <b>limitada</b> gera saída <b>limitada</b>.</p>
 </div>
 
 <div class="box">
-  <h2>2 · Regras rápidas pelos coeficientes</h2>
-  <p>Para o polinômio <span class="k">a<sub>n</sub>s<sup>n</sup> + … + a<sub>1</sub>s + a<sub>0</sub></span>:</p>
+  <h2>2 · Regras pelos coeficientes <span class="qn">Q1a</span></h2>
+  <p>Olhando só o denominador <span class="k">a<sub>n</sub>s<sup>n</sup> + … + a<sub>0</sub></span>:</p>
   <ul>
     <li><b>Sinais diferentes</b> → <b>instável</b> (há polo no SPD).</li>
-    <li><b>Falta alguma potência</b> (coef. zero) → instável ou, no máximo, <b>marginal</b>.</li>
-    <li><b>Todos presentes e com o mesmo sinal</b> → condição <b>necessária, mas não suficiente</b> para ordem ≥ 3 → <b>inconclusivo, aplicar Routh</b>.</li>
-    <li>Em <b>1ª e 2ª ordem</b>, todos positivos <b>já garante</b> estabilidade.</li>
+    <li><b>Falta alguma potência</b> → instável ou, no máximo, <b>marginal</b>.</li>
+    <li><b>Todos presentes e positivos</b> → necessário, <b>não suficiente</b> p/ ordem ≥ 3 → <b>inconclusivo, aplicar Routh</b>. Em 1ª e 2ª ordem <b>já garante</b>.</li>
   </ul>
 </div>
 
 <div class="box">
-  <h2>3 · Critério de Routh-Hurwitz: montagem</h2>
-  <p>Informa <b>quantos</b> polos estão no SPE, no SPD e no eixo jω, <b>sem calcular as raízes</b> (não diz onde estão).</p>
+  <h2>3 · Routh-Hurwitz: o que dá e como montar <span class="qn">Q1b</span></h2>
+  <p>Diz <b>quantos</b> polos estão no SPE, no SPD e no eixo jω, <b>sem calcular as raízes</b> (não diz onde). Linha de zeros revela raízes simétricas (±jω). Serve para achar a <b>faixa de K</b>.</p>
   <table>
     <tr><th>s<sup>4</sup></th><td>a<sub>4</sub></td><td>a<sub>2</sub></td><td>a<sub>0</sub></td></tr>
     <tr><th>s<sup>3</sup></th><td>a<sub>3</sub></td><td>a<sub>1</sub></td><td>0</td></tr>
@@ -103,310 +87,165 @@
     <tr><th>s<sup>1</sup></th><td>c<sub>1</sub> = (b<sub>1</sub>a<sub>1</sub> − a<sub>3</sub>b<sub>2</sub>)/b<sub>1</sub></td><td></td><td></td></tr>
     <tr><th>s<sup>0</sup></th><td>b<sub>2</sub></td><td></td><td></td></tr>
   </table>
-  <ul>
-    <li>1ª linha: coeficientes alternados começando pelo maior grau; 2ª linha: os que sobraram.</li>
-    <li>Cada elemento novo = “produto cruzado ÷ pivô” das duas linhas de cima (pivô = 1º elemento da linha logo acima).</li>
-    <li>Pode-se <b>multiplicar ou dividir uma linha inteira por constante positiva</b> para simplificar.</li>
-  </ul>
+  <p>1ª linha: coeficientes alternados a partir do maior grau; 2ª: os que sobraram. Novo elemento = produto cruzado ÷ pivô da linha de cima. Pode multiplicar/dividir uma linha por constante <b>positiva</b>.</p>
 </div>
 
 <div class="box f">
-  <h2>4 · Leitura da 1ª coluna</h2>
+  <h2>4 · Leitura da 1ª coluna <span class="qn">Q1c</span></h2>
   <p class="eq">nº de trocas de sinal = nº de polos no SPD</p>
-  <ul>
-    <li>0 trocas (todos do mesmo sinal) → <b>estável</b>.</li>
-    <li>N trocas → <b>instável</b>, com N polos no SPD.</li>
-    <li>Linha de zeros sem trocas → polos no eixo jω → <b>marginal</b>.</li>
-  </ul>
-  <p><b>Exemplo da aula</b>: G = 1000/[(s+2)(s+3)(s+5)], H = 1 → <span class="k">s³ + 10s² + 31s + 1030</span>. 1ª coluna 1, 10, −72, 1030 → <b>2 trocas → 2 polos no SPD, instável</b> (mesmo com todos os coeficientes positivos).</p>
+  <p>0 trocas → <b>estável</b> · N trocas → <b>instável</b> (N polos no SPD) · linha de zeros sem trocas → <b>marginal</b>.</p>
+  <p>Ex. aula: 1000/[(s+2)(s+3)(s+5)] → <span class="k">s³+10s²+31s+1030</span> → 1, 10, −72, 1030 → <b>2 trocas, instável</b> (coeficientes todos positivos!).</p>
 </div>
 
 <div class="box">
-  <h2>5 · Caso especial 1: zero só na 1ª coluna</h2>
-  <p>Troca-se o zero por <b>ε</b> (pequeno e positivo), continua a tabela e analisa o sinal de cada elemento com <b>ε → 0<sup>+</sup></b>.</p>
-  <p>Ex.: <span class="k">s⁵ + 2s⁴ + 3s³ + 6s² + 5s + 3</span> → linha s³ dá 0 e 3,5 → usa ε → linha s² = (6ε − 7)/ε → <b>negativo</b>. 1ª coluna: +, +, +, −, +, + → <b>2 trocas → 2 polos no SPD</b>.</p>
-</div>
-
-<div class="box">
-  <h2>6 · Caso especial 2: linha inteira de zeros</h2>
-  <ol>
-    <li>Monta o <b>polinômio auxiliar P(s)</b> com a linha <b>acima</b> da linha nula (só potências pares ou só ímpares).</li>
-    <li>Deriva: <b>dP/ds</b> → seus coeficientes substituem a linha nula.</li>
-    <li>Continua a tabela normalmente.</li>
-  </ol>
-  <p>Indica <b>raízes simétricas</b> em relação à origem (ex.: ±jω, ±a). As raízes de P(s) = 0 são exatamente essas raízes.</p>
-  <p>Ex.: <span class="k">s³ + 2s² + s + 2</span> → s¹ zera → P = 2s² + 2 → dP/ds = 4s → sem trocas; P = 0 dá <b>s = ±j</b> → <b>marginal</b>, oscila com ω = 1 rad/s.</p>
+  <h2>5 · Casos especiais</h2>
+  <p><b>Zero só na 1ª coluna</b> → troca por <b>ε</b> (pequeno, positivo), continua e analisa com ε → 0<sup>+</sup>. Ex.: s⁵+2s⁴+3s³+6s²+5s+3 → s² = (6ε − 7)/ε &lt; 0 → <b>2 polos no SPD</b>.</p>
+  <p><b>Linha inteira de zeros</b> → polinômio auxiliar <b>P(s)</b> com a linha <b>acima</b> → deriva (dP/ds) e usa seus coeficientes no lugar da linha nula. Raízes de P = raízes simétricas. Ex.: s³+2s²+s+2 → P = 2s²+2 → <b>s = ±j</b>, marginal (ω = 1 rad/s).</p>
 </div>
 
 <div class="box f">
-  <h2>7 · Projeto: faixa de K para estabilidade</h2>
+  <h2>6 · Faixa de K para estabilidade <span class="qn">Q1d</span></h2>
   <ol>
-    <li>Escreve a equação característica <span class="k">1 + KG(s) = 0</span> com <b>K literal</b>.</li>
-    <li>Monta a tabela de Routh com K.</li>
-    <li>Exige <b>todos os elementos da 1ª coluna &gt; 0</b>.</li>
-    <li>Resolve as inequações e faz a <b>interseção</b>.</li>
+    <li>Equação característica <span class="k">1 + KG = 0</span> com <b>K literal</b>.</li>
+    <li>Tabela de Routh com K → exigir <b>toda a 1ª coluna &gt; 0</b>.</li>
+    <li>Resolver as inequações → <b>interseção</b>.</li>
   </ol>
-  <p>Ex.: K/[s(s+7)(s+11)] → <span class="k">s³ + 18s² + 77s + K</span> → s¹ = (1386 − K)/18 &gt; 0 e s⁰ = K &gt; 0 → <span class="tag">0 &lt; K &lt; 1386</span>.</p>
-  <p>No <b>limite</b> (K = 1386) aparece linha de zeros → sistema <b>marginal</b> (oscila); a frequência sai do polinômio auxiliar.</p>
+  <p>Ex.: K/[s(s+7)(s+11)] → s³+18s²+77s+K → s¹ = (1386 − K)/18, s⁰ = K → <span class="ans">0 &lt; K &lt; 1386</span>. No limite: linha de zeros → <b>marginal</b> (K<sub>u</sub> de Ziegler-Nichols).</p>
+</div>
+
+<div class="box q">
+  <h2>Q2 · G<sub>MF</sub> = 5(s+3)/(s⁴ + 2s³ + 3s² + 4s + 5)</h2>
+  <table>
+    <tr><th>s⁴</th><td><b>1</b></td><td>3</td><td>5</td><td rowspan="5" style="text-align:left">s² = (2·3 − 1·4)/2 = 1<br>(2·5 − 1·0)/2 = 5<br>s¹ = (1·4 − 2·5)/1 = −6<br>s⁰ = 5</td></tr>
+    <tr><th>s³</th><td><b>2</b></td><td>4</td><td>0</td></tr>
+    <tr><th>s²</th><td><b>1</b></td><td>5</td><td></td></tr>
+    <tr><th>s¹</th><td><b>−6</b></td><td>0</td><td></td></tr>
+    <tr><th>s⁰</th><td><b>5</b></td><td></td><td></td></tr>
+  </table>
+  <p>1ª coluna 1, 2, 1, −6, 5 → <b>2 trocas</b> → <span class="ans">2 polos no SPD · instável</span>. O zero (s+3) não importa.</p>
+</div>
+
+<div class="box q">
+  <h2>Q3 · G<sub>MF</sub> = K/(s⁴ + 3s³ + 3s² + 2s + K)</h2>
+  <table>
+    <tr><th>s⁴</th><td><b>1</b></td><td>3</td><td>K</td><td rowspan="5" style="text-align:left">s² = (3·3 − 1·2)/3 = 7/3<br>(3·K − 0)/3 = K<br>s¹ = [(7/3)·2 − 3K]/(7/3)<br>&nbsp;&nbsp;&nbsp;&nbsp;= 2 − 9K/7</td></tr>
+    <tr><th>s³</th><td><b>3</b></td><td>2</td><td>0</td></tr>
+    <tr><th>s²</th><td><b>7/3</b></td><td>K</td><td></td></tr>
+    <tr><th>s¹</th><td><b>2 − 9K/7</b></td><td></td><td></td></tr>
+    <tr><th>s⁰</th><td><b>K</b></td><td></td><td></td></tr>
+  </table>
+  <p>2 − 9K/7 &gt; 0 → K &lt; 14/9 · K &gt; 0 → <span class="ans">0 &lt; K &lt; 14/9 ≈ 1,556</span></p>
 </div>
 
 <div class="box w">
   <h2>⚠️ Pegadinhas de estabilidade</h2>
   <ul>
-    <li>Coeficientes todos positivos <b>não</b> garantem estabilidade em ordem ≥ 3.</li>
-    <li>Zeros da FT <b>não</b> influenciam a estabilidade: só os <b>polos de MF</b> (denominador de T).</li>
-    <li>Analisar os polos de <b>malha fechada</b>, não os de G sozinha.</li>
+    <li>Coeficientes positivos <b>não</b> garantem estabilidade em ordem ≥ 3.</li>
+    <li><b>Zeros</b> não influenciam: só os <b>polos de MF</b> (denominador de T), não os de G.</li>
     <li>Routh conta polos por região; não dá a posição.</li>
   </ul>
 </div>
 
 </div>
-<footer>luan-k10.github.io/estudo-sistemas-controle · 1/3</footer>
+<footer>luan-k10.github.io/estudo-sistemas-controle · frente</footer>
 </div>
 
 <!-- ======================= VERSO ======================= -->
 <div class="page">
 <header>
   <h1>Erro em regime permanente e controladores</h1>
-  <p>Aula 4 · tipo do sistema, K<sub>p</sub>/K<sub>v</sub>/K<sub>a</sub>, on-off, P, I, D, PID e Ziegler-Nichols<br>página 2/3</p>
+  <p>Aula 4 · tipo, K<sub>p</sub>/K<sub>v</sub>/K<sub>a</sub>, on-off, P, I, D, PID, Ziegler-Nichols<br>Q4–Q8 da lista · verso</p>
 </header>
 <div class="cols">
 
 <div class="box">
-  <h2>8 · Erro em regime: definição</h2>
+  <h2>7 · Função erro <span class="qn">Q4</span></h2>
   <p class="eq">E(s) = R(s) − C(s) = R(s)·[1 − T(s)]</p>
-  <p>Erro = <b>desejado − obtido</b>. Como C = T·R, sai a fórmula acima. Com realimentação unitária: <span class="k">E(s) = R(s)/(1 + G(s))</span>.</p>
-  <p><b>Teorema do valor final</b>:</p>
-  <p class="eq">e(∞) = lim<sub>s→0</sub> s·E(s)</p>
-  <p>Só vale se o sistema em <b>malha fechada for estável</b>. Se for instável, o erro não converge: <b>verifique Routh antes</b>.</p>
-</div>
-
-<div class="box">
-  <h2>9 · Entradas de teste e tipo do sistema</h2>
-  <table>
-    <tr><th>Entrada</th><th>r(t)</th><th>R(s)</th><th>Representa</th></tr>
-    <tr><td>Degrau</td><td>1</td><td>1/s</td><td>posição constante</td></tr>
-    <tr><td>Rampa</td><td>t</td><td>1/s²</td><td>velocidade constante</td></tr>
-    <tr><td>Parábola</td><td>t²/2</td><td>1/s³</td><td>aceleração constante</td></tr>
-  </table>
-  <p><b>Tipo</b> = número de <b>polos na origem (integradores)</b> da FT de <b>malha aberta</b> G(s).</p>
-  <p>Ex.: 10/[(s+1)(s+2)] → tipo 0 · 10/[s(s+5)] → tipo 1 · 5/[s²(s+3)] → tipo 2.</p>
+  <p>Erro = <b>desejado − obtido</b>. Diagrama: <b>R → (Σ: +R, −C) → E → [G] → C</b>, e C volta ao somador pela realimentação (sinal −). Como C = T·R → E = R(1 − T). Unitária: <span class="k">E = R/(1 + G)</span>.</p>
+  <p><b>Teorema do valor final</b>: <span class="k">e(∞) = lim<sub>s→0</sub> s·E(s)</span> — <b>só vale se a MF for estável</b> (verifique Routh antes).</p>
+  <p><b>Malha aberta</b> (sem realimentação, C = G·R): <span class="k">E = R(1 − G)</span>; degrau → <span class="k">e = 1 − G(0)</span>; com integrador G(0) = ∞ → saída cresce sem limite → <b>erro ∞</b>. A realimentação é que corrige o erro.</p>
 </div>
 
 <div class="box f">
-  <h2>10 · Constantes de erro e tabela</h2>
-  <p class="eq">K<sub>p</sub> = lim G · K<sub>v</sub> = lim s·G · K<sub>a</sub> = lim s²·G (s → 0)</p>
+  <h2>8 · Tipo do sistema e constantes de erro</h2>
+  <p><b>Tipo</b> = nº de <b>polos na origem</b> (integradores) da <b>malha aberta</b> G. Entradas: degrau 1/s · rampa 1/s² · parábola 1/s³.</p>
+  <p class="eq">K<sub>p</sub> = lim G · K<sub>v</sub> = lim s·G · K<sub>a</sub> = lim s²·G (s→0)</p>
   <table>
     <tr><th>Entrada</th><th>Tipo 0</th><th>Tipo 1</th><th>Tipo 2</th></tr>
     <tr><td>Degrau</td><td>1/(1+K<sub>p</sub>)</td><td>0</td><td>0</td></tr>
     <tr><td>Rampa</td><td>∞</td><td>1/K<sub>v</sub></td><td>0</td></tr>
     <tr><td>Parábola</td><td>∞</td><td>∞</td><td>1/K<sub>a</sub></td></tr>
   </table>
-  <ul>
-    <li>Cada integrador a mais <b>zera</b> o erro de uma entrada e torna finito o da seguinte.</li>
-    <li>Constante maior → erro menor. Entrada de amplitude A → multiplique o erro por A.</li>
-  </ul>
-  <p><b>Exemplos</b>: 10/[(s+1)(s+2)], degrau → K<sub>p</sub> = 5 → e = 1/6 · 10/[s(s+5)], rampa → K<sub>v</sub> = 2 → e = 0,5 · T = 5/(s² + 7s + 10), degrau → e = 1 − T(0) = 0,5.</p>
+  <p>Cada integrador a mais zera o erro de uma entrada. Ex.: 10/[(s+1)(s+2)], degrau → K<sub>p</sub> = 5 → e = 1/6 · 10/[s(s+5)], rampa → K<sub>v</sub> = 2 → e = 0,5.</p>
+  <p><b>Roteiro</b>: T(s) → <b>Routh</b> → tipo → K<sub>p</sub>/K<sub>v</sub>/K<sub>a</sub> → tabela (ou lim s·E).</p>
 </div>
 
-<div class="box e">
-  <h2>Roteiro de análise completo</h2>
-  <ol>
-    <li>Achar a malha fechada T(s) e a equação característica.</li>
-    <li><b>Routh</b>: é estável? (se não, o erro não converge).</li>
-    <li>Contar os integradores de G → <b>tipo</b>.</li>
-    <li>Calcular K<sub>p</sub>, K<sub>v</sub> ou K<sub>a</sub> conforme a entrada.</li>
-    <li>Ler o erro na tabela (ou fazer lim s·E).</li>
-  </ol>
-  <p><b>Erro em malha aberta</b> (sem realimentação, C = G·R): <span class="k">E = R·(1 − G)</span>. Degrau: tipo 0 → <span class="k">e = 1 − G(0)</span> (não corrige perturbações); com integrador, G(0) = ∞ → a saída cresce sem limite → <b>erro ∞</b>. É a realimentação que corrige o erro.</p>
+<div class="box q">
+  <h2>Q5 · G = 15/[s(s+2)(s+1)] → tipo 1</h2>
+  <p><b>a) Malha aberta</b>, degrau: C = 15/[s²(s+1)(s+2)] → integrador faz a saída crescer sem limite → <span class="ans">erro ∞</span></p>
+  <p><b>b) MF unitária</b>: tipo 1 → K<sub>p</sub> = ∞ → <span class="ans">e(∞) = 0</span> (pela tabela)</p>
+  <p><b>c) K<sub>p</sub> = 3</b>: 45/[s(s+1)(s+2)], continua tipo 1 → <span class="ans">e(∞) = 0</span>. P não muda o tipo.</p>
+  <p>⚠️ <b>Cite na prova</b>: b) s³+3s²+2s+15 → s¹ = (6 − 15)/3 = −3 → <b>instável</b>; c) s³+3s²+2s+45 → s¹ = −13 → instável. Só é estável com ganho total &lt; 6 (K<sub>p</sub> &lt; 0,4); a rigor o TVF não se aplica.</p>
 </div>
 
-<div class="box">
-  <h2>11 · Controlador liga-desliga (on-off)</h2>
-  <ul>
-    <li>Saída só <b>0% ou 100%</b>; a variável <b>oscila</b> em torno do setpoint.</li>
-    <li>Simples e barato; usado em processos <b>lentos</b>: aquecimento, refrigeração, nível, compressores (ex.: termostato).</li>
-    <li>Modos de um controlador: <b>automático</b> (malha fechada) e <b>manual</b> (malha aberta, o operador define a saída).</li>
-  </ul>
+<div class="box q">
+  <h2>Q6 · T = (s+1)/(s² + 3s + 10), rampa unitária</h2>
+  <p>s²+3s+10: 2ª ordem, coeficientes &gt; 0 → <b>estável</b>, TVF vale.</p>
+  <p>1 − T = (s²+2s+9)/(s²+3s+10) → E = (s²+2s+9)/[s²(s²+3s+10)]</p>
+  <p>s·E = (s²+2s+9)/[s(s²+3s+10)] → (9/10)/0 → <span class="ans">e(∞) = ∞</span> (degrau daria 0,9)</p>
 </div>
 
 <div class="box">
-  <h2>12 · Ações P, I e D</h2>
+  <h2>9 · On-off e ações P, I, D</h2>
+  <p><b>On-off</b>: saída 0% ou 100%, variável <b>oscila</b> no setpoint; simples, para processos <b>lentos</b> (termostato). Modo <b>automático</b> = MF · <b>manual</b> = MA.</p>
   <table>
     <tr><th>Ação</th><th>Lei</th><th>Efeito</th></tr>
-    <tr><td><b>P</b></td><td class="k">u = K<sub>p</sub>·e + u<sub>0</sub></td><td style="text-align:left">Rápida, reduz o erro, mas deixa <b>off-set</b>. K<sub>p</sub> alto → oscila / satura.</td></tr>
-    <tr><td><b>I</b></td><td class="k">u<sub>i</sub>(n) = K<sub>i</sub>T·e(n) + u<sub>i</sub>(n−1)</td><td style="text-align:left">Acumula o erro: <b>elimina o off-set</b> (reset). Lenta; K<sub>i</sub> alto oscila. Não se usa sozinha.</td></tr>
-    <tr><td><b>D</b></td><td class="k">u<sub>d</sub>(n) = (K<sub>d</sub>/T)[e(n) − e(n−1)]</td><td style="text-align:left">Reage à <b>variação</b> do erro: antecipa, reduz oscilação. <b>Amplifica ruído</b>, não zera erro. Nunca sozinha.</td></tr>
+    <tr><td><b>P</b></td><td class="k">u = K<sub>p</sub>e + u<sub>0</sub></td><td style="text-align:left">Rápida, reduz o erro mas deixa <b>off-set</b>; alto → oscila/satura.</td></tr>
+    <tr><td><b>I</b></td><td class="k">u<sub>i</sub>(n) = K<sub>i</sub>T·e(n) + u<sub>i</sub>(n−1)</td><td style="text-align:left">Acumula o erro → <b>elimina off-set</b> (polo na origem: tipo +1). Lenta, oscila.</td></tr>
+    <tr><td><b>D</b></td><td class="k">u<sub>d</sub>(n) = (K<sub>d</sub>/T)[e(n) − e(n−1)]</td><td style="text-align:left">Reage à <b>variação</b>: antecipa, amortece. <b>Amplifica ruído</b>, nunca sozinha.</td></tr>
   </table>
-  <p>Proporcional: erro de 20% gerando saída de 60% → K<sub>p</sub> = 60/20 = <b>3</b> (banda proporcional = 100/K<sub>p</sub> ≈ 33%).</p>
-  <p><b>Por que o I zera o erro?</b> Ele acrescenta um <b>polo na origem</b> → aumenta o <b>tipo</b> em 1 → erro ao degrau vira 0.</p>
-  <p>Degrau no setpoint gera “<b>chute derivativo</b>” (derivada enorme do erro).</p>
+  <p>Erro de 20% gerando saída de 60% → K<sub>p</sub> = <b>3</b> (banda proporcional = 100/K<sub>p</sub> ≈ 33%).</p>
 </div>
 
 <div class="box f">
-  <h2>13 · PID e efeito de cada ganho</h2>
-  <p class="eq">G<sub>c</sub>(s) = K<sub>c</sub>·[1 + 1/(T<sub>i</sub>s) + T<sub>d</sub>s]</p>
-  <p>K<sub>i</sub> = K<sub>c</sub>/T<sub>i</sub> · K<sub>d</sub> = K<sub>c</sub>·T<sub>d</sub>. T<sub>i</sub> = ∞ desliga o I; T<sub>d</sub> = 0 desliga o D.</p>
+  <h2>10 · PID: efeito de cada ganho <span class="qn">Q7</span></h2>
+  <p class="eq">G<sub>c</sub> = K<sub>c</sub>[1 + 1/(T<sub>i</sub>s) + T<sub>d</sub>s]</p>
+  <p>K<sub>i</sub> = K<sub>c</sub>/T<sub>i</sub> · K<sub>d</sub> = K<sub>c</sub>T<sub>d</sub> · T<sub>i</sub> = ∞ desliga I · T<sub>d</sub> = 0 desliga D.</p>
   <table>
-    <tr><th>Aumentar</th><th>T<sub>r</sub></th><th>%UP</th><th>T<sub>s</sub></th><th>Erro regime</th></tr>
-    <tr><td>K<sub>p</sub></td><td>↓</td><td>↑</td><td>~</td><td>↓</td></tr>
+    <tr><th>Aumentar</th><th>T<sub>r</sub> (subida)</th><th>%UP</th><th>T<sub>s</sub></th><th>Erro regime</th></tr>
+    <tr><td>K<sub>p</sub></td><td>↓</td><td>↑</td><td>pouco</td><td>↓</td></tr>
     <tr><td>K<sub>i</sub></td><td>↓</td><td>↑</td><td>↑</td><td><b>elimina</b></td></tr>
-    <tr><td>K<sub>d</sub></td><td>~</td><td>↓</td><td>↓</td><td>~</td></tr>
+    <tr><td>K<sub>d</sub></td><td>pouco</td><td>↓</td><td>↓</td><td>pouco</td></tr>
   </table>
-  <p>Resumo: <b>P</b> = presente (erro atual) · <b>I</b> = passado (acumulado) · <b>D</b> = futuro (tendência).</p>
+  <p><b>Resposta Q7</b>: <b>P</b> deixa a resposta mais rápida e reduz o erro, mas aumenta o pico e não zera o erro. <b>I</b> zera o erro em regime, porém aumenta pico e acomodação (oscila). <b>D</b> reduz pico e acomodação (amortece), quase não afeta o erro e amplifica ruído. P = presente · I = passado · D = futuro.</p>
 </div>
 
 <div class="box">
-  <h2>14 · Sintonia de Ziegler-Nichols</h2>
-  <p><b>1º método — curva de reação (malha aberta)</b>: controlador em manual, degrau na saída dele, curva em “S”; tangente no ponto de inflexão → atraso <b>L</b> e constante de tempo <b>T</b>.</p>
-  <p><b>2º método — oscilação (malha fechada)</b>: só ação P (T<sub>i</sub> = ∞, T<sub>d</sub> = 0); sobe K<sub>p</sub> até <b>oscilação sustentada</b> → ganho crítico <b>K<sub>u</sub></b> e período <b>P<sub>u</sub></b>. (K<sub>u</sub> é o limite de estabilidade, igual ao K máximo de Routh.)</p>
+  <h2>11 · Ziegler-Nichols <span class="qn">Q8</span></h2>
+  <p><b>a) Curva de reação (MA)</b>: controlador em manual → degrau na saída dele → curva em “S” → tangente no ponto de inflexão → atraso <b>L</b> e constante de tempo <b>T</b> → tabela.</p>
+  <p><b>b) Oscilação (MF)</b>: só P (T<sub>i</sub> = ∞, T<sub>d</sub> = 0) → sobe K<sub>p</sub> até <b>oscilação sustentada</b> → ganho crítico <b>K<sub>u</sub></b> e período <b>P<sub>u</sub></b> → tabela.</p>
   <table>
-    <tr><th>Controlador</th><th>K<sub>p</sub></th><th>T<sub>i</sub></th><th>T<sub>d</sub></th><th>K<sub>p</sub></th><th>T<sub>i</sub></th><th>T<sub>d</sub></th></tr>
     <tr><th></th><th colspan="3">1º (L, T)</th><th colspan="3">2º (K<sub>u</sub>, P<sub>u</sub>)</th></tr>
+    <tr><th></th><th>K<sub>p</sub></th><th>T<sub>i</sub></th><th>T<sub>d</sub></th><th>K<sub>p</sub></th><th>T<sub>i</sub></th><th>T<sub>d</sub></th></tr>
     <tr><td>P</td><td>T/L</td><td>∞</td><td>0</td><td>0,5K<sub>u</sub></td><td>∞</td><td>0</td></tr>
     <tr><td>PI</td><td>0,9T/L</td><td>L/0,3</td><td>0</td><td>0,45K<sub>u</sub></td><td>P<sub>u</sub>/1,2</td><td>0</td></tr>
     <tr><td>PID</td><td>1,2T/L</td><td>2L</td><td>0,5L</td><td>0,6K<sub>u</sub></td><td>P<sub>u</sub>/2</td><td>P<sub>u</sub>/8</td></tr>
   </table>
   <p>Ex.: L = 2, T = 10 → PID 6 / 4 / 1 · K<sub>u</sub> = 10, P<sub>u</sub> = 4 → PID 6 / 2 / 0,5.</p>
-  <p><b>Por que o ajuste fino?</b> Tabelas <b>empíricas</b> = 1ª aproximação; visam decaimento de 1/4 → resposta <b>agressiva</b> (≈25% de UP); L, T, K<sub>u</sub>, P<sub>u</sub> são <b>medidos com imprecisão</b> num modelo simplificado; a planta real tem <b>não linearidades, ruído e saturação</b>. Variantes: Cohen-Coon, CHR.</p>
+  <p><b>c) Ajuste fino</b>: tabelas <b>empíricas</b> dão só a 1ª aproximação; visam decaimento de 1/4 → resposta <b>agressiva</b> (≈25% de UP); L, T, K<sub>u</sub>, P<sub>u</sub> são <b>medidos com imprecisão</b> num modelo simplificado; a planta real tem <b>não linearidades, ruído e saturação</b>. Variantes: Cohen-Coon, CHR.</p>
 </div>
 
 <div class="box w">
   <h2>⚠️ Pegadinhas de erro e controle</h2>
   <ul>
-    <li>Tabela de erro diz “0”, mas se a MF for <b>instável</b> o erro não existe (cresce sem limite).</li>
-    <li>Tipo conta polos na origem da <b>malha aberta</b>, não da fechada.</li>
-    <li>P sozinho em planta tipo 0 <b>sempre</b> deixa off-set; aumentar K<sub>p</sub> só reduz.</li>
-    <li>D não elimina erro; I não reduz pico.</li>
+    <li>Tabela diz “0”, mas se a MF for <b>instável</b> o erro não converge.</li>
+    <li>Tipo conta polos na origem da <b>malha aberta</b>.</li>
+    <li>P sozinho em tipo 0 <b>sempre</b> deixa off-set · D não elimina erro · I não reduz pico.</li>
   </ul>
 </div>
 
 </div>
-<footer>luan-k10.github.io/estudo-sistemas-controle · 2/3</footer>
-</div>
-
-<!-- ======================= PÁG 3: LISTA ======================= -->
-<div class="page">
-<header>
-  <h1>Lista do 2º bimestre resolvida</h1>
-  <p>Q1–Q3 estabilidade · Q4–Q6 erro em regime · Q7–Q8 controladores<br>página 3/3</p>
-</header>
-<div class="cols">
-
-<div class="box">
-  <h2>Q1a · Estabilidade só pelos coeficientes</h2>
-  <ul>
-    <li><b>Sinais diferentes</b> → instável (polo no SPD).</li>
-    <li><b>Falta potência</b> → instável ou no máximo marginal.</li>
-    <li><b>Todos presentes e positivos</b> → <b>inconclusivo</b> (necessário, não suficiente p/ ordem ≥ 3) → aplicar Routh. Em 1ª/2ª ordem já garante estabilidade.</li>
-  </ul>
-</div>
-
-<div class="box">
-  <h2>Q1b · O que Routh informa sem calcular polos</h2>
-  <p><b>Quantos</b> polos estão no SPE, no SPD e no eixo jω — <b>não</b> a posição exata. Linha de zeros ⇒ raízes simétricas (±jω).</p>
-</div>
-
-<div class="box">
-  <h2>Q1c · Leitura da 1ª coluna</h2>
-  <p><b>Nº de trocas de sinal = nº de polos no SPD.</b> 0 trocas → estável · N trocas → instável · linha de zeros sem trocas → marginal.</p>
-  <p>Regra de cálculo: <span class="k">b = (a·d − c·e)/a</span> (a = pivô da linha de cima). Pode dividir uma linha por constante positiva. Zero só na 1ª coluna → <b>ε</b>; linha toda nula → derivar o polinômio auxiliar.</p>
-</div>
-
-<div class="box">
-  <h2>Q1d · Achar a faixa de K</h2>
-  <p>Montar a tabela com <b>K literal</b> → exigir <b>todos os elementos da 1ª coluna &gt; 0</b> → resolver inequações → interseção. No limite aparece linha de zeros (oscilação).</p>
-  <p>Ex.: K/[s(s+7)(s+11)] → s³+18s²+77s+K → s¹ = (1386−K)/18 → <span class="ans">0 &lt; K &lt; 1386</span></p>
-</div>
-
-<div class="box">
-  <h2>Q2 · s⁴ + 2s³ + 3s² + 4s + 5 (zero em −3 não importa)</h2>
-  <table>
-    <tr><th>s⁴</th><td><b>1</b></td><td>3</td><td>5</td><th>s¹</th><td><b>−6</b></td><td>0</td></tr>
-    <tr><th>s³</th><td><b>2</b></td><td>4</td><td>0</td><th>s⁰</th><td><b>5</b></td><td></td></tr>
-    <tr><th>s²</th><td><b>1</b></td><td>5</td><td></td><td colspan="3" style="text-align:left">s² = (6−4)/2 ; (10−0)/2 · s¹ = (4−10)/1</td></tr>
-  </table>
-  <p>1ª coluna 1, 2, 1, −6, 5 → <b>2 trocas</b> → <span class="ans">2 polos no SPD · instável</span></p>
-</div>
-
-<div class="box">
-  <h2>Q3 · s⁴ + 3s³ + 3s² + 2s + K</h2>
-  <table>
-    <tr><th>s⁴</th><td><b>1</b></td><td>3</td><td>K</td><th>s¹</th><td><b>2 − 9K/7</b></td></tr>
-    <tr><th>s³</th><td><b>3</b></td><td>2</td><td>0</td><th>s⁰</th><td><b>K</b></td></tr>
-    <tr><th>s²</th><td><b>7/3</b></td><td>K</td><td></td><td colspan="2" style="text-align:left">s¹ = [(7/3)·2 − 3K]/(7/3)</td></tr>
-  </table>
-  <p>2 − 9K/7 &gt; 0 → K &lt; 14/9 · K &gt; 0 → <span class="ans">0 &lt; K &lt; 14/9 ≈ 1,556</span></p>
-</div>
-
-<div class="box">
-  <h2>Q4 · E(s) = R(s) − C(s) = R(s)[1 − T(s)]</h2>
-  <p>Erro = desejado − obtido. Como C = T·R ⇒ E = R(1 − T). Diagrama: <b>R → (Σ: +R, −C) → E → [G] → C</b>, com C voltando ao somador pela realimentação unitária (sinal −). Unitária: T = G/(1+G), E = R/(1+G). Regime: <b>e(∞) = lim<sub>s→0</sub> s·E(s)</b> — <b>só se estável</b>.</p>
-</div>
-
-<div class="box f">
-  <h2>Tabela de erro em regime (tipo = nº de polos em s = 0 na malha aberta)</h2>
-  <table>
-    <tr><th>Entrada</th><th>Tipo 0</th><th>Tipo 1</th><th>Tipo 2</th></tr>
-    <tr><td>Degrau 1/s</td><td>1/(1+Kp)</td><td>0</td><td>0</td></tr>
-    <tr><td>Rampa 1/s²</td><td>∞</td><td>1/Kv</td><td>0</td></tr>
-    <tr><td>Parábola 1/s³</td><td>∞</td><td>∞</td><td>1/Ka</td></tr>
-  </table>
-  <p>Kp = lim G · Kv = lim sG · Ka = lim s²G (s → 0).</p>
-</div>
-
-<div class="box">
-  <h2>Q5 · G = 15 / [s(s+2)(s+1)] → tipo 1</h2>
-  <p><b>a) Malha aberta:</b> C = G·R = 15/[s²(s+1)(s+2)] → saída cresce sem limite (integrador) → <span class="ans">erro ilimitado (∞)</span></p>
-  <p><b>b) Realimentação unitária:</b> tipo 1 → Kp = ∞ → <span class="ans">e(∞) = 0</span> (tabela)</p>
-  <p><b>c) Kp = 3:</b> 45/[s(s+1)(s+2)] continua tipo 1 → <span class="ans">e(∞) = 0</span>. P não muda o tipo (só mudaria o erro num tipo 0).</p>
-</div>
-
-<div class="box w">
-  <h2>⚠️ Q5 · cite na prova: verificar estabilidade</h2>
-  <p>b) s³ + 3s² + 2s + 15: s¹ = (6 − 15)/3 = <b>−3</b> → 2 trocas → <b>instável</b>. c) s³+3s²+2s+45: s¹ = −13 → instável. Estável só se ganho total &lt; 6 (Kp &lt; 0,4). O “erro 0” é de tabela; rigorosamente o TVF não se aplica.</p>
-</div>
-
-<div class="box">
-  <h2>Q6 · T = (s + 1)/(s² + 3s + 10), rampa unitária</h2>
-  <p>s² + 3s + 10 (2ª ordem, coef. &gt; 0) → estável, TVF vale.</p>
-  <p>1 − T = (s² + 2s + 9)/(s² + 3s + 10) · E = (s² + 2s + 9)/[s²(s² + 3s + 10)]</p>
-  <p>s·E = (s² + 2s + 9)/[s(s² + 3s + 10)] → (9/10)/0 → <span class="ans">e(∞) = ∞</span> (para degrau seria 0,9)</p>
-</div>
-
-<div class="box">
-  <h2>Q7 · Efeito de aumentar cada ganho</h2>
-  <table>
-    <tr><th>↑</th><th>Tr</th><th>%UP</th><th>Ts</th><th>Erro</th></tr>
-    <tr><td>Kp</td><td>↓</td><td>↑</td><td>pouco</td><td>↓</td></tr>
-    <tr><td>Ki</td><td>↓</td><td>↑</td><td>↑</td><td>elimina</td></tr>
-    <tr><td>Kd</td><td>pouco</td><td>↓</td><td>↓</td><td>pouco</td></tr>
-  </table>
-  <p><b>P</b> rápido, deixa off-set, alto → instabiliza/satura. <b>I</b> zera erro (reset), lento, oscila. <b>D</b> antecipa e amortece, amplifica ruído, nunca sozinho.</p>
-</div>
-
-<div class="box">
-  <h2>Q8 · Ziegler-Nichols</h2>
-  <p><b>1º (curva de reação):</b> malha aberta/manual, degrau na MV, curva em S, tangente no ponto de inflexão → <b>L</b> (atraso) e <b>T</b>.</p>
-  <p><b>2º (oscilação):</b> malha fechada só P (Ti = ∞, Td = 0), ↑Kp até oscilação sustentada → <b>Ku</b> e <b>Pu</b>.</p>
-  <table>
-    <tr><th></th><th colspan="3">1º método (L, T)</th><th colspan="3">2º método (Ku, Pu)</th></tr><tr><th></th><th>Kp</th><th>Ti</th><th>Td</th><th>Kp</th><th>Ti</th><th>Td</th></tr>
-    <tr><td>P</td><td>T/L</td><td>∞</td><td>0</td><td>0,5Ku</td><td>∞</td><td>0</td></tr>
-    <tr><td>PI</td><td>0,9T/L</td><td>L/0,3</td><td>0</td><td>0,45Ku</td><td>Pu/1,2</td><td>0</td></tr>
-    <tr><td>PID</td><td>1,2T/L</td><td>2L</td><td>0,5L</td><td>0,6Ku</td><td>Pu/2</td><td>Pu/8</td></tr>
-  </table>
-  <p><b>Ajuste fino</b>: tabelas empíricas = 1ª aproximação; resposta agressiva (≈25% de UP, decaimento 1/4); medições de L, T, Ku, Pu imprecisas; cada planta tem não linearidades/ruído. Variantes: Cohen-Coon, CHR.</p>
-</div>
-
-<div class="box f">
-  <h2>Fórmulas de apoio</h2>
-  <p>Realimentação: <b>T = G/(1 ± GH)</b> · 1ª ordem a/(s+a): τ = 1/a, Tr = 2,2/a, Ts = 4/a</p>
-  <p>2ª ordem b/(s²+as+b): ωn = √b, ζ = a/(2√b) · Tp = π/ωd · Ts = 4/σ · %UP = 100·e<sup>−ζπ/√(1−ζ²)</sup></p>
-  <p>P: u = Kp·e + u<sub>0</sub> · I: u<sub>i</sub>(n) = Ki·T·e(n) + u<sub>i</sub>(n−1) · D: u<sub>d</sub>(n) = (Kd/T)[e(n) − e(n−1)] · PID: Gc = Kc[1 + 1/(Ti·s) + Td·s]</p>
-</div>
-
-</div>
-<footer>luan-k10.github.io/estudo-sistemas-controle · 3/3 · Confira sempre a estabilidade antes do teorema do valor final.</footer>
+<footer>luan-k10.github.io/estudo-sistemas-controle · verso · Confira sempre a estabilidade antes do teorema do valor final.</footer>
 </div>
 </body>
 </html>
